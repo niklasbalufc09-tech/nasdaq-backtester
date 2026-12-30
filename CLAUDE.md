@@ -1,0 +1,20 @@
+# Nasdaq Backtester
+
+Antworte auf Deutsch (du-Form). Die App wird auf dem iPhone benutzt.
+
+## Aufbau
+- `index.html`: die ganze App (CSS, HTML, Vanilla JS mit Canvas). Kein Build, keine Abhängigkeiten außer Google Fonts.
+- Alles JavaScript steht in einem `<script>`; spätere Abschnitte überschreiben bzw. umhüllen frühere Funktionen (`fill`, `draw`, `show`).
+- `window.claude` (Konto-Speicherung) gibt es nur, wenn die Seite in Claude läuft. Sonst wird in `localStorage` gespeichert.
+- Zeiten sind New Yorker Wandzeit als Epochensekunden; ein Handelstag beginnt um 18:00.
+
+## Feste Regeln
+- Nie die Zukunft zeigen: auch Indikatoren rechnen nur bis zur aktuellen Kerze.
+- MNQ: 2 $ pro Punkt, Tick 0,25; 1 Tick Slippage bei Market, Stop und manuellem Schließen, nicht beim Take-Profit.
+- Zeitrahmen von 15 s bis Weekly.
+- Chart weiß mit hohlen/schwarzen Kerzen, ohne Gitterlinien; Zeitachse nach links wischen macht die Kerzen dicker.
+- Nichts im Chart darf markierbar oder kopierbar sein.
+- „CSV laden“ ist vorerst ausgeblendet, bis echte Daten vorliegen.
+
+## Vor dem Commit
+Script-Block herausziehen und mit `node --check` prüfen; wenn möglich mit Playwright in Handygröße testen.
