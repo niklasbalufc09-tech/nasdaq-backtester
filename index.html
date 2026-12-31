@@ -1178,18 +1178,33 @@ const PAGES={
 const TAG=['So','Mo','Di','Mi','Do','Fr','Sa'],dauer=m=>{const d=Math.floor(m/1440),h=Math.floor(m%1440/60),n=m%60;return d?d+(d==1?' Tag':' Tagen')+(h?' '+h+' Std.':''):h?h+' Std.'+(n?' '+n+' Min.':''):n+' Min.'};
 function weiter(s){const a=Date.parse(s.von+'Z')/1000,b=Date.parse(s.bis+'Z')/1000,at=s.at||a,q=Math.max(0,Math.min(1,(at-a)/(b-a))),d=new Date(at*1000),p2=n=>String(n).padStart(2,'0'),v=s.acc?aP(s.acc,s.trades||[]):(s.trades||[]).reduce((n,t)=>n+(t.usd||0),0);
  return`<button class="cont gr" data-open="${esc(s.id)}"><span class="co"><span><small>${s.acc?esc(accName(s.acc))+' · '+accPh(s.acc):'Weitermachen'}</small><strong>${esc(title(s,S.indexOf(s)))}</strong></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500l11 6.500-11 6.500z"/></svg></i></span><span class="bal"><u style="width:${(q*100).toFixed(1)}%"></u></span><span class="cu"><small>${TAG[d.getUTCDay()]} ${p2(d.getUTCDate())}.${p2(d.getUTCMonth()+1)}.${d.getUTCFullYear()}, ${p2(d.getUTCHours())}:${p2(d.getUTCMinutes())}</small><b class="${tone(v)}">${sig(v)}</b></span></button>`}
-// Börsenuhr: echte New Yorker Zeit, Handel So 18:00 bis Fr 17:00 mit Pause 17 bis 18 Uhr, Feiertage nicht berücksichtigt
-const nyf=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
-const nyNow=(d=new Date())=>{const o={};for(const p of nyf.formatToParts(d))o[p.type]=p.value;return['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday)*1440+ +o.hour%24*60+ +o.minute};
-const auf=w=>{w=(w%10080+10080)%10080;const d=Math.floor(w/1440),m=w%1440;return d==0?m>=1080:d==6?false:d==5?m<1020:m<1020||m>=1080};
-function uhrInfo(w){const L=IND.s.filter(s=>s[1]).length?IND.s.filter(s=>s[1]):IND.s,run=[],next=[];
- for(const[n,,f,b,c]of L){const s=mins(f),len=(mins(b)-s+1440)%1440;if(!len)continue;for(let d=-1;d<8;d++){const x=Math.floor(w/1440)*1440+d*1440+s;if(!auf(x))continue;if(x<=w&&w<x+len)run.push({n,c,m:x+len-w});else if(x>w)next.push({n,c,m:x-w})}}
- next.sort((a,b)=>a.m-b.m);let o=0;if(!auf(w))while(!auf(w+o)&&o<10080)o++;return{L,run:auf(w)?run:[],next:next[0],o}}
-function uhr(now=new Date()){const e=$('uhr');if(!e)return;const w=nyNow(now),m=w%1440,p2=n=>String(n).padStart(2,'0'),I=uhrInfo(w),offen=auf(w),pos=v=>((v-1080+1440)%1440)/14.4,lokal=k=>new Date(now.getTime()+k*6e4).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+// Börsenuhr: echte New Yorker Wandzeit in Minuten, Handel So 18:00 bis Fr 17:00 mit Pause 17 bis 18 Uhr
+const nyf=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const nyNow=(d=new Date())=>{const o={};for(const p of nyf.formatToParts(d))o[p.type]=+p.value;return Date.UTC(o.year,o.month-1,o.day,o.hour%24,o.minute)/6e4};
+const wtag=d=>(d+4)%7;
+// CME-Feiertage für Aktienindex-Futures nach dem üblichen Muster: zu = Handelsschluss in Minuten, 0 = ganzer Tag zu (auch der Abend davor).
+// Nicht enthalten: kurzfristige Sondertage (Staatstrauer) und der kurze Handel an einem Karfreitag mit Arbeitsmarktdaten.
+const FEI={};
+function jahr(y){const M=new Map(),D=(m,d)=>Date.UTC(y,m-1,d)/864e5,set=(d,n,zu)=>{if(wtag(d)%6&&!M.has(d))M.set(d,{n,zu})},nth=(m,w,k)=>{const a=D(m,1);return a+(w-wtag(a)+7)%7+(k-1)*7},obs=d=>wtag(d)==6?d-1:wtag(d)?d:d+1;
+ const a=y%19,b=Math.floor(y/100),c=y%100,h=(19*a+b-Math.floor(b/4)-Math.floor((b-Math.floor((b+8)/25)+1)/3)+15)%30,l=(32+2*(b%4)+2*Math.floor(c/4)-h-c%4)%7,q=h+l-7*Math.floor((a+11*h+22*l)/451)+114,ostern=D(Math.floor(q/31),q%31+1);
+ if(wtag(D(1,1))!=6)set(obs(D(1,1)),'Neujahr',0);set(nth(1,1,3),'Martin-Luther-King-Tag',780);set(nth(2,1,3),'Presidents’ Day',780);set(ostern-2,'Karfreitag',0);
+ const mai=D(5,31);set(mai-(wtag(mai)+6)%7,'Memorial Day',780);set(obs(D(6,19)),'Juneteenth',780);set(obs(D(7,4)),'Unabhängigkeitstag',780);set(D(7,3),'Tag vor dem Unabhängigkeitstag',795);
+ set(nth(9,1,1),'Labor Day',780);set(nth(11,4,4),'Thanksgiving',780);set(nth(11,4,4)+1,'Tag nach Thanksgiving',795);set(obs(D(12,25)),'Weihnachten',0);set(D(12,24),'Heiligabend',795);return M}
+const fei=d=>{const y=new Date(d*864e5).getUTCFullYear();return(FEI[y]||(FEI[y]=jahr(y))).get(d)};
+const auf=w=>{const d=Math.floor(w/1440),m=w-d*1440,k=wtag(d);return m>=1080?k<5&&fei(d+1)?.zu!==0:k%6>0&&m<(fei(d)?.zu??1020)};
+function uhrInfo(w){const L=IND.s.filter(s=>s[1]).length?IND.s.filter(s=>s[1]):IND.s,run=[],next=[],d0=Math.floor(w/1440)*1440;
+ for(const[n,,f,b,c]of L){const s=mins(f),len=(mins(b)-s+1440)%1440;if(!len)continue;for(let d=-1;d<8;d++){const x=d0+d*1440+s;if(!auf(x))continue;if(x<=w&&w<x+len){let e=w;while(e<x+len&&auf(e))e++;run.push({n,c,w:e})}else if(x>w)next.push({n,c,w:x})}}
+ next.sort((a,b)=>a.w-b.w);let o=w;while(!auf(o)&&o<w+14400)o++;return{L,run:auf(w)?run:[],next:next[0],o}}
+function feiTipp(w){const d=Math.floor(w/1440),m=w-d*1440,f=m<1080&&fei(d);if(f)return[f,f.zu==0?'heute geschlossen':m<f.zu?'heute früher Schluss':'heute seit '+f.zu/60+' Uhr New Yorker Zeit geschlossen',d];
+ for(let i=1;i<4;i++){const g=fei(d+i);if(g)return[g,(i==1?'morgen ':'am '+['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag'][wtag(d+i)]+' ')+(g.zu?'früher Schluss':'geschlossen'),d+i]}}
+function uhr(now=new Date()){const e=$('uhr');if(!e)return;const w=nyNow(now),d=Math.floor(w/1440),m=w-d*1440,p2=n=>String(n).padStart(2,'0'),I=uhrInfo(w),offen=auf(w),pos=v=>((v-1080+1440)%1440)/14.4;
+ // Wandzeit in echte Zeit umrechnen, damit auch die Zeitumstellung stimmt
+ const echt=v=>{let r=now.getTime()+(v-w)*6e4;r+=(v-nyNow(new Date(r)))*6e4;return new Date(r)},in_=v=>dauer(Math.round((echt(v)-now)/6e4)),lokal=v=>{const r=echt(v);return(r-now>=864e5?TAG[r.getDay()]+' ':'')+r.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr bei dir'};
  const bars=I.L.map(([n,,f,b,c])=>{const a=pos(mins(f)),l=((mins(b)-mins(f)+1440)%1440)/14.4;return a+l>100?[[a,100-a,c],[0,a+l-100,c]]:[[a,l,c]]}).flat().map(([a,l,c])=>`<i style="left:${a}%;width:${l}%;--f:${c}"></i>`).join('');
- const z=(c,a,b)=>`<div class="uz" style="--f:${c}"><span>${a}</span><small>${b}</small></div>`;
- put('uhr',`<div class="uk"><span><small>New York</small><b>${p2(Math.floor(m/60))}:${p2(m%60)}</b></span><em class="${offen?'an':''}">${offen?'Börse offen':w>=1440&&m>=1020&&m<1080&&I.o<=60?'Pause':'Geschlossen'}</em></div><div class="ub">${bars}<u style="left:${pos(m)}%"></u></div>`
- +(offen?I.run.map(r=>z(r.c,r.n+' läuft','noch '+dauer(r.m))).join(''):z('#8a93a8','Öffnet in '+dauer(I.o),lokal(I.o)+' Uhr bei dir'))+(I.next?z(I.next.c,(I.run.length?'Danach ':'Als Nächstes ')+I.next.n,'in '+dauer(I.next.m)+', '+lokal(I.next.m)+' Uhr bei dir'):''))}
+ const z=(c,a,b)=>`<div class="uz" style="--f:${c}"><span>${a}</span><small>${b}</small></div>`,T=feiTipp(w),frei=!offen&&(m<1080&&fei(d)||m>=1020&&fei(d+1)?.zu===0);
+ put('uhr',`<div class="uk"><span><small>New York</small><b>${p2(Math.floor(m/60))}:${p2(m%60)}</b></span><em class="${offen?'an':''}">${offen?'Börse offen':frei?'Feiertag':wtag(d)&&m>=1020&&m<1080&&I.o-w<=60?'Pause':'Geschlossen'}</em></div><div class="ub">${bars}<u style="left:${pos(m)}%"></u></div>`
+ +(offen?I.run.map(r=>z(r.c,r.n+' läuft','noch '+in_(r.w))).join(''):z('#8a93a8','Öffnet in '+in_(I.o),lokal(I.o)))+(I.next?z(I.next.c,(I.run.length?'Danach ':'Als Nächstes ')+I.next.n,'in '+in_(I.next.w)+', '+lokal(I.next.w)):'')
+ +(T?z('#ffb020',T[0].n,T[1]+(T[0].zu&&T[2]*1440+T[0].zu>w?', '+lokal(T[2]*1440+T[0].zu):'')):''))}
 setInterval(()=>{if(document.body.dataset.v=='home'&&page=='start'&&!document.hidden)uhr()},10000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&page=='start')uhr()});
 // Trainingswoche: zählt abgeschlossene Trades je echtem Kalendertag
 const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
