@@ -145,17 +145,6 @@ body[data-v=home],body[data-v=new]{background:radial-gradient(120% 60% at 50% 0,
 .empty{grid-column:1/-1;text-align:center;border:1px dashed #333c60;border-radius:18px;padding:34px 16px;color:#8e96b8}#home .empty{font-size:17px}
 #home #new{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:auto;max-width:488px;margin:0 auto;padding:17px;font-size:18px;box-shadow:0 8px 28px #6a4cf577;color:#fff}
 .pos{color:#3ddc97}.neg{color:#ff6b78}
-#setup .sf{max-width:480px;margin:0 auto;padding:14px 16px 90px;display:flex;flex-direction:column;gap:14px;text-align:center}
-.sf header{display:grid;grid-template-columns:48px 1fr 48px;align-items:center}.sf h2{margin:0;font-size:24px}
-#setup #cancel{width:44px;height:44px;padding:0;font-size:28px;line-height:1;background:#171d31;color:#e9ecf8;border:1px solid #262e4b}
-.sf section{display:flex;flex-direction:column;gap:14px;padding:18px 16px;background:#131829;border:1px solid #262e4b;border-top:3px solid var(--c);border-radius:18px}
-.sf label{display:flex;flex-direction:column;gap:8px;font-size:19px;font-weight:750;color:var(--c)}.sf label span{font-size:14px;font-weight:500;color:#8e96b8}
-#setup .sf input{width:100%;min-width:0;text-align:center;font-size:19px;padding:12px;background:#0b0f1c;color:#fff;border:1px solid #303957;border-radius:13px}#setup .sf input:focus{outline:2px solid var(--c)}.sf input::-webkit-date-and-time-value{text-align:center}
-#adj,#chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-#setup #adj button,#setup #chips button{font-size:13px;padding:8px 2px;background:#1c2339;color:#cfd5ee}
-#setup #ztog{background:#1c2339;color:#cfd5ee;padding:11px}#setup #ztog.on{background:linear-gradient(135deg,#6a4cf5,#1596d6);color:#fff}#zbox{gap:12px}#setup #rnd{padding:12px;color:#fff}
-#setup #range{padding:17px;font-size:19px;color:#fff;box-shadow:0 8px 28px #6a4cf555}
-body[data-v=new] #info{position:fixed;left:16px;right:16px;bottom:16px;max-width:488px;margin:0 auto;padding:12px;border-radius:14px;background:#2b3252;color:#fff;z-index:5}body[data-v=new] #info:empty{display:none}
 /* Statistik */
 body #panel{position:fixed;inset:0;z-index:35;margin:0;border:0;border-radius:0;overflow-y:auto;background:#0b0e17;color:#e9ecf8;padding:calc(14px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px));text-align:center}
 #panel>*{max-width:480px;margin-left:auto;margin-right:auto}#panel header{display:flex;justify-content:space-between;align-items:center;font-size:24px}#panel button{background:#171d31;color:#e9ecf8}
@@ -200,9 +189,6 @@ body[data-v=home] #home{display:flex;flex-direction:row;align-items:stretch;widt
 #main textarea,#main .form2 input,#main .add input{width:100%;background:#0b0d12;color:#fff;border:1px solid #2b3142;border-radius:10px;padding:9px;font:inherit;font-size:16px}#main textarea{resize:vertical;margin-bottom:4px}
 .form2 label{display:block;font-size:12px;color:#8a90a0;margin:8px 0}.add{margin-top:10px}#home .line button{background:none;color:#8a90a0;padding:4px 8px}
 .who{display:flex;gap:12px;align-items:center;padding:14px}.who small{display:block;font-size:12px;color:#8a90a0}.ava{flex:none;width:44px;height:44px;border-radius:50%;background:#e8eaf0;color:#0b0d12;display:grid;place-items:center;font-size:20px;font-weight:800}
-/* Session erstellen: eine Farbe */
-.sf section{border:1px solid #232836;background:#141821}.sf label{color:#e8eaf0}#setup .sf input{background:#0b0d12;border-color:#2b3142}#setup .sf input:focus{outline:2px solid #e8eaf0}
-#setup #range,#setup #rnd,#setup #ztog.on{background:#e8eaf0;color:#0b0d12;box-shadow:none}#setup #ztog,#setup #adj button,#setup #chips button,#setup #cancel{background:#1d2230;color:#e8eaf0;border-color:#2b3142}#setup #ztog.on{background:#e8eaf0;color:#0b0d12}
 /* Leisten im Chart */
 #wrap #fav{max-height:calc(100% - 8px)!important;z-index:6}
 #fav #fgrip{touch-action:none;cursor:grab;padding:7px 5px;line-height:0}#fgrip i{display:block;width:20px;height:5px;margin:0 auto;border-top:2px solid #888;border-bottom:2px solid #888}
@@ -287,11 +273,37 @@ body>#order #conf button{border-color:var(--s3);border-radius:14px}body>#order #
 .ava{background:var(--a);color:#fff}.pos{color:#2fd3a0}.neg{color:#ff6376}
 
 /* Neue Session */
-.sf section{background:var(--s1);border-color:var(--s2);border-radius:20px}.sf h2{font-weight:750}.sf label{font-size:16px}
-#setup .sf input{background:var(--bg);border-color:var(--s3);border-radius:14px}#setup .sf input:focus{outline:2px solid var(--a)}
-#setup #ztog,#setup #adj button,#setup #chips button,#setup #cancel{background:var(--s2);color:var(--fg);border-color:var(--s3)}
-#setup #ztog.on{background:#3d6bff24;color:#8fabff;border:1px solid var(--a)}#setup #rnd{background:var(--s3);color:#fff}
-#setup #range{background:var(--a);color:#fff;border-radius:16px;box-shadow:0 8px 24px #3d6bff40}
+#setup .sf{max-width:480px;min-height:100%;margin:0 auto;padding:0 16px;display:flex;flex-direction:column;gap:12px}
+.sf header{position:sticky;top:0;z-index:3;display:grid;grid-template-columns:40px 1fr 40px;align-items:center;margin:0 -16px;padding:12px 16px;background:linear-gradient(var(--bg) 78%,#0a0d1300)}
+.sf h2{margin:0;font-size:18px;font-weight:700;letter-spacing:-.01em;text-align:center}
+#setup #cancel{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:var(--s2);color:var(--fg)}
+.sf section{display:flex;flex-direction:column;gap:12px;padding:16px;background:var(--s1);border:1px solid var(--s2);border-radius:22px}
+.sf .sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:15px;font-weight:650;color:var(--fg)}
+.sf .sh small,.sf .hint{font-size:12.5px;font-weight:500;color:var(--mu)}.sf .sh small{text-align:right}.sf .sh small.bad{color:var(--dn)}
+#setup .sf input{width:100%;min-width:0;margin:0;font:600 16px Inter,system-ui,sans-serif;color:var(--fg);background:var(--bg);border:1px solid var(--s3);border-radius:14px;padding:14px;text-align:left;transition:border-color .15s,box-shadow .15s}
+#setup .sf input:focus{outline:0;border-color:var(--a);box-shadow:0 0 0 3px #3d6bff38}#setup .sf input::placeholder{color:#646d83;font-weight:500}
+.sf .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sf .dt{position:relative;display:block;min-width:0}.sf .dt b,.sf .dt span,.sf .dt::after{position:absolute;left:14px;pointer-events:none;font-size:12.5px;font-weight:500;color:var(--mu)}
+.sf .dt b{top:11px}.sf .dt span{top:11px;left:auto;right:14px;font-weight:650;color:#8fabff}
+#setup .sf .dt input{display:block;-webkit-appearance:none;appearance:none;height:68px;padding:24px 8px 4px 12px;font-variant-numeric:tabular-nums}
+.sf .dt input::-webkit-date-and-time-value{text-align:left;margin:0}.sf .dt input::-webkit-datetime-edit{padding:0}
+.sf .dt input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:auto;height:auto;margin:0;padding:0;opacity:0;cursor:pointer}
+#setup .sf .dt input:invalid:not(:focus){color:transparent}.sf .dt:has(input:invalid:not(:focus))::after{content:"Datum wählen";top:35px;font-size:15px;color:#646d83}
+#adj,#chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#setup #adj button,#setup #chips button{min-width:0;height:38px;padding:0;border:1px solid transparent;border-radius:12px;background:var(--s2);color:#c5cbdb;font-size:13px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+#setup #chips button.on{background:#3d6bff24;border-color:var(--a);color:#a9beff}
+#setup #ztog{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:14px 0 0;border:0;border-top:1px solid var(--s2);border-radius:0;background:none;color:var(--fg);text-align:left;font-size:15px;font-weight:600}
+#setup #ztog:active{transform:none}#ztog small{display:block;margin-top:3px;font-size:12.5px;font-weight:500;color:var(--mu)}
+#ztog i{flex:none;width:50px;height:30px;padding:3px;border-radius:15px;background:var(--s3);transition:background .2s}#ztog i::before{content:"";display:block;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0006;transition:transform .2s}
+#ztog.on i{background:var(--a)}#ztog.on i::before{transform:translateX(20px)}
+#zbox{display:flex;flex-direction:column;gap:10px}#setup #rnd{height:46px;padding:0;border:0;border-radius:14px;background:#3d6bff24;color:#a9beff;font-size:15px;font-weight:650}
+.sf .cap{position:relative;display:block}.sf .cap span{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:22px;font-weight:600;color:var(--mu);pointer-events:none}
+#setup .sf .cap input{padding:12px 14px 12px 38px;font-size:26px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;-webkit-appearance:none;appearance:none;-moz-appearance:textfield}.sf .cap input::-webkit-inner-spin-button{display:none}
+.sf footer{position:sticky;bottom:0;z-index:3;margin:auto -16px 0;padding:20px 16px 16px;background:linear-gradient(#0a0d1300,var(--bg) 28%)}
+#setup #range{display:block;width:100%;height:54px;padding:0;border:0;border-radius:18px;background:var(--a);color:#fff;font-size:17px;font-weight:700;box-shadow:0 8px 24px #3d6bff40}
+body[data-v=new] #info{position:fixed;left:16px;right:16px;bottom:calc(88px + env(safe-area-inset-bottom,0px));max-width:448px;margin:0 auto;padding:13px 16px;border-radius:16px;background:var(--s3);color:var(--fg);box-shadow:0 12px 32px #000a;z-index:5}
+@media(max-width:350px){.sf .two{grid-template-columns:1fr}#setup #adj button{font-size:11px}#setup #chips button{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#ztog i,#ztog i::before{transition:none}}
 #panel button{background:var(--s2)}
 @media(prefers-reduced-motion:reduce){button{transition:none}}
 #home #sessions .sc{align-items:center;justify-content:center;text-align:center}#home #sessions .sc strong{font-size:20px}
@@ -327,10 +339,10 @@ body[data-v=home] #home{position:relative}#nav{touch-action:pan-y;transition:wid
 <div class="bar top"><button id="back2" aria-label="Zurück"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div id="scroll"><span id="tfs"></span><select id="zone" aria-label="Zeitzone"><option value="America/New_York">New York (UTC−5/−4)</option><option value="America/Chicago">Chicago (UTC−6/−5)</option><option value="UTC">UTC</option><option value="Europe/London">London (UTC+0/+1)</option><option value="Europe/Berlin">Berlin (UTC+1/+2)</option><option value="Asia/Tokyo">Tokio (UTC+9)</option></select></div><button id="more" aria-label="Mehr"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle class="f" cx="5" cy="12" r="1"/><circle class="f" cx="12" cy="12" r="1"/><circle class="f" cx="19" cy="12" r="1"/></svg></button></div><div class="bar" id="menu" hidden><label class="file">CSV laden <input type="file" id="file" accept=".csv,.txt" multiple hidden></label><button id="cfgb" aria-label="Einstellungen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4h10l5 8-5 8H7l-5-8z"/><circle cx="12" cy="12" r="3"/></svg></button><input type="color" id="xc" value="#555555" hidden><select id="xw" hidden><option value="1">dünn</option><option value="2">mittel</option><option value="3">dick</option></select></div>
 
 <details open id="setup"><summary>Session</summary><div class="sf"><header><button id="cancel" aria-label="Zurück"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Neue Session</h2></header>
-<section><label>Name<input id="name" placeholder="z. B. Übung 1"></label></section>
-<section><label>Start<input id="von" type="date"></label><label>Ende<input id="bis" type="date"></label><div id="adj"><button data-w="-1">−1 Woche</button><button data-w="1">+1 Woche</button><button data-m="-1">−1 Monat</button><button data-m="1">+1 Monat</button></div><button id="ztog" type="button">Zufällige Daten: Aus</button><div id="zbox" hidden><label>Zufall frühestens ab<input id="zv" type="date"></label><label>Zufall spätestens bis<input id="zb" type="date"></label><button id="rnd">Zufälliger Monat</button></div></section>
-<section><label>Startkapital ($)<input id="cap" type="number" value="50000"></label><div id="chips"><button data-cap="25000">25.000</button><button data-cap="50000">50.000</button><button data-cap="100000">100.000</button><button data-cap="150000">150.000</button></div></section>
-<button id="range">Session erstellen</button></div></details>
+<section><label class="sh" for="name">Name</label><input id="name" placeholder="z. B. Übung 1" autocomplete="off" enterkeyhint="done"></section>
+<section><div class="sh">Zeitraum<small id="dauer" aria-live="polite"></small></div><div class="two"><label class="dt"><b>Start</b><input id="von" type="date" required><span></span></label><label class="dt"><b>Ende</b><input id="bis" type="date" required><span></span></label></div><div class="hint">Ende verschieben</div><div id="adj"><button data-w="-1">−1 Woche</button><button data-w="1">+1 Woche</button><button data-m="-1">−1 Monat</button><button data-m="1">+1 Monat</button></div><button id="ztog" type="button" role="switch" aria-checked="false"><span>Zufälliger Zeitraum<small>30 Tage aus einem Bereich ziehen</small></span><i></i></button><div id="zbox" hidden><div class="two"><label class="dt"><b>Frühestens ab</b><input id="zv" type="date" required></label><label class="dt"><b>Spätestens bis</b><input id="zb" type="date" required></label></div><button id="rnd">Zeitraum ziehen</button></div></section>
+<section><label class="sh" for="cap">Startkapital</label><div class="cap"><span>$</span><input id="cap" type="number" inputmode="decimal" value="50000"></div><div id="chips"><button data-cap="25000">25.000</button><button data-cap="50000">50.000</button><button data-cap="100000">100.000</button><button data-cap="150000">150.000</button></div></section>
+<footer><button id="range">Session erstellen</button></footer></div></details>
 <details><summary>Farben und Zeichenstil</summary><div class="bar" id="colors"></div><div class="bar">Zeichnung <input type="color" id="dc" value="#2660d8"> Dicke <input id="dw" type="number" value="2" min="1"> Füllung % <input id="df" type="number" value="15" min="0" max="100"><button id="apply">Auf letzte anwenden</button></div></details>
 <div id="wrap"><canvas id="c"></canvas><div id="head"></div><div id="order"><button id="grip" aria-label="Verkleinern oder vergrößern"></button><h3><span>100</span> MNQ1!</h3>
 <div class="sides"><button id="sell">Verkauf<b id="ps">–</b></button><em>0,5</em><button id="buy">Kauf<b id="pb">–</b></button></div>
@@ -477,8 +489,8 @@ function fill(){const L=$('sessions');L.innerHTML=S.length?'':'<p class="empty">
 $('new').onclick=()=>go('new');$('cancel').onclick=()=>{fill();go('home')};$('back').onclick=()=>{stop();save();fill();go('home')};
 function save(){if(!ses||!D)return;Object.assign(ses,{at:D.t[cur],trades,draws,pos});persist()}
 function show(s){stop();if(s.csv&&(!D||demo)){D=null;ses=s;trades=s.trades||[];draws=s.draws||[];pos=s.pos||null;go('chart');$('tfs').innerHTML='';draw();stats('Tippe oben rechts auf ⋯ und dann auf „CSV laden“, um weiterzumachen. ');return false}if(!s.csv)makeDemo(Date.parse(s.von+'Z')/1000,s.seed,Date.parse(s.bis+'Z')/1000);const a=at(s.von),b=at(s.bis);if(a>=b){stats('Dieser Zeitraum liegt nicht in den geladenen Daten. ');return false}ses=s;cur=at(s.at?iso(s.at):s.von);if(s.at)while(cur<b&&D.t[cur]<s.at)cur++;lim=b;trades=s.trades||[];draws=s.draws||[];pos=s.pos||null;view={end:idx(D.t[cur])+10,n:100};go('chart');$('panel').hidden=!s.done;stats();draw();return true}
-$('range').onclick=()=>{const von=$('von').value&&$('von').value+'T09:30',bis=$('bis').value&&$('bis').value+'T16:00',cap=+$('cap').value;if(!von||!bis||von>=bis||!(cap>0)){stats('Gib Von, Bis und ein Startkapital ein. ');return}const s={csv:!!D&&!demo,seed:1+Math.floor(Math.random()*2e9),name:$('name').value||'Session '+(S.length+1),von,bis,cap};if(show(s)){S.push(s);save();fill()}};
-$('ztog').onclick=()=>{const z=$('zbox');z.hidden=!z.hidden;$('ztog').classList.toggle('on',!z.hidden);$('ztog').textContent='Zufällige Daten: '+(z.hidden?'Aus':'An')};
+$('range').onclick=()=>{const von=$('von').value&&$('von').value+'T09:30',bis=$('bis').value&&$('bis').value+'T16:00',cap=+$('cap').value;if(!von||!bis||von>=bis||!(cap>0)){stats('Wähle Start, Ende und ein Startkapital. ');return}const s={csv:!!D&&!demo,seed:1+Math.floor(Math.random()*2e9),name:$('name').value||'Session '+(S.length+1),von,bis,cap};if(show(s)){S.push(s);save();fill()}};
+$('ztog').onclick=()=>{const z=$('zbox');z.hidden=!z.hidden;$('ztog').classList.toggle('on',!z.hidden);$('ztog').setAttribute('aria-checked',!z.hidden)};
 $('rnd').onclick=()=>{const m=30*86400,a0=Date.parse($('zv').value)/1000,b0=Date.parse($('zb').value)/1000;if(!(b0-a0>=m)){stats('Gib zuerst beide Zufallsdaten ein, mit mindestens 30 Tagen Abstand. ');return}let a=a0+Math.floor(Math.random()*((b0-a0-m)/86400+1))*86400;const w=new Date(a*1000).getUTCDay();if(w==6)a+=2*86400;if(w==0)a+=86400;$('von').value=iso(a+34200).slice(0,10);$('bis').value=iso(a+m+57600).slice(0,10);$('name').value='';stats('Zeitraum gewählt. ')};
 document.querySelectorAll('#adj button').forEach(b=>b.onclick=()=>{const von=$('von').value,v=$('bis').value||von;if(!v){stats('Wähle zuerst ein Startdatum. ');return}const d=new Date(v);if(b.dataset.w)d.setUTCDate(d.getUTCDate()+7*b.dataset.w);else{const day=d.getUTCDate();d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()+ +b.dataset.m);d.setUTCDate(Math.min(day,new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate()))}const n=d.toISOString().slice(0,10);if(von&&n<=von){stats('Das Ende muss nach dem Start liegen. ');return}$('bis').value=n});
 function finish(){if(!ses)return;stop();if(pos)exit(D.c[cur],D.t[cur]);ses.done=true;save();stats('Session beendet. ');$('panel').hidden=false;draw()}
@@ -516,8 +528,11 @@ function order(d){side=d;if(!D||!ses||ses.done){stats('Keine laufende Session. '
  sel=true;beOpen=false;act='entry';save();stats('Stelle die Order im Chart ein und bestätige sie. ');draw()}
 $('buy').onclick=()=>order(1);$('sell').onclick=()=>order(-1);$('mk').onclick=()=>{type(false);if(pos&&pos.draft)order(pos.d);else draw()};$('lm').onclick=()=>{type(true);if(pos&&pos.draft)order(pos.d);else draw()};
 $('cx').onclick=()=>{if(!pos||!D)return;exit(D.c[cur],D.t[cur]);save();stats();draw()};
-fill();const days=()=>{for(const id of['von','bis']){const i=$(id);let n=i.nextElementSibling;if(!n){n=document.createElement('span');i.after(n)}n.textContent=i.value?['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'][new Date(i.value).getUTCDay()]:''}};
-for(const ev of['input','change','click'])$('setup').addEventListener(ev,days);
+fill();const days=()=>{for(const id of['von','bis']){const i=$(id);let n=i.nextElementSibling;if(!n){n=document.createElement('span');i.after(n)}n.textContent=i.value?['So','Mo','Di','Mi','Do','Fr','Sa'][new Date(i.value).getUTCDay()]:''}};
+const setupInfo=()=>{days();const a=Date.parse($('von').value),b=Date.parse($('bis').value),o=$('dauer'),n=Math.round((b-a)/864e5);let m='',bad=false;
+ if(n<=0){m='Ende muss nach dem Start liegen';bad=true}else if(n>186){m='Höchstens 6 Monate';bad=true}else if(n>0){let h=0;for(let d=a;d<=b;d+=864e5){const w=new Date(d).getUTCDay();if(w&&w<6)h++}m=(n+1)+' Tage, davon '+h+' Mo–Fr'}
+ o.textContent=m;o.className=bad?'bad':'';for(const c of $('chips').children)c.classList.toggle('on',c.dataset.cap==$('cap').value)};
+for(const ev of['input','change','click'])$('setup').addEventListener(ev,setupInfo);$('setup').addEventListener('pointerdown',()=>$('info').textContent='');setupInfo();
 document.addEventListener('contextmenu',e=>{if(!e.target.closest('input'))e.preventDefault()});for(const ev of['selectstart','dblclick'])$('wrap').addEventListener(ev,e=>{if(!e.target.closest('input'))e.preventDefault()});
 let cross=null,ht,hp;$('xc').value=read('xc','#555555');$('xw').value=read('xw','1');for(const id of['xc','xw'])$(id).onchange=()=>store2(id,$(id).value);
 const cfg=document.createElement('div');cfg.id='cfg';cfg.hidden=true;cfg.innerHTML='<header><b>Einstellungen</b><button id="cfgx" aria-label="Schließen">✕</button></header><main><nav></nav><section></section></main><footer><button id="cfgno">Abbrechen</button><button id="cfgok">Ok</button></footer>';document.body.append(cfg);
