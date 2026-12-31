@@ -15,6 +15,7 @@ Antworte auf Deutsch (du-Form). Die App wird auf dem iPhone benutzt.
 - Zeitrahmen von 15 s bis Weekly.
 - Chart weiß mit hohlen/schwarzen Kerzen, ohne Gitterlinien; Zeitachse nach links wischen macht die Kerzen dicker.
 - Nichts im Chart darf markierbar oder kopierbar sein.
+- Equal Highs/Lows: bis einschließlich 1h nie direkt nebeneinander liegende Hochs/Tiefs verbinden, über 1h (4h, D, W) schon.
 - „CSV laden“ ist vorerst ausgeblendet, bis echte Daten vorliegen.
 
 ## Vor dem Commit
