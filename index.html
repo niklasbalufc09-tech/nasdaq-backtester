@@ -113,15 +113,12 @@ body:not(.zeichnen) #dopt{display:none}#dopt{position:absolute;left:54px;bottom:
 #fibw button,#fibw select{background:#000;color:#ddd;border:1px solid #555;border-radius:12px}#fibw #fok{background:#eee;color:#000;min-width:72px}
 #indb{margin-left:auto;min-width:44px}#pen{margin-left:0!important}
 #indw{position:fixed;inset:0;z-index:40;background:#000;color:#ddd;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-#indw header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;flex:none}#indw header b{font-size:24px}#indw section{flex:1;overflow-y:auto;padding:0 14px 20px}
-#indw .card{background:#141416;border-radius:16px;padding:14px;margin-bottom:14px;display:flex;flex-direction:column;gap:12px}#indw label{display:flex;justify-content:space-between;align-items:center;gap:10px}
-#indw input[type=checkbox]{width:26px;height:26px;flex:none;accent-color:#2962ff}#indw .kz{border-top:1px solid #333;padding-top:10px;display:flex;flex-direction:column;gap:8px}
-#indw input[type=time]{background:#000;color:#ddd;border:1px solid #444;width:100px;padding:6px}#indw input[type=color]{width:40px;height:32px;border:1px solid #555;background:#000;padding:2px;vertical-align:middle}#indw button{background:#000;color:#ddd;border:1px solid #555}
+#indw section{flex:1;overflow-y:auto;padding:0 14px 20px}
+#indw button{background:#000;color:#ddd;border:1px solid #555}
 #leg{position:absolute;left:8px;top:48px;z-index:4;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
 #leg button{background:#ffffffd9;color:#333;border-radius:6px;padding:4px 7px;font-size:13px;line-height:1.2}#leg>button{border:1px solid #ccc;padding:3px 12px}
 #leg .lr{display:flex;gap:4px;border:2px solid transparent;border-radius:8px}#leg .lr.sel{border-color:#2962ff;background:#fff}#leg .lr.sel button{padding:6px 10px}#leg .dim button:first-child{color:#aaa}
 #leg svg{width:20px;height:20px;fill:none;stroke:#111;stroke-width:1.6;display:block}#fav{max-height:calc(100% - 200px)!important}
-#indw header button{border:0!important;font-size:26px;background:none!important}#indw header b{font-size:22px!important}
 #iq{width:100%;background:#000;color:#ddd;border:1px solid #444;border-radius:12px;padding:14px;font-size:18px;margin-bottom:16px}#indw .pill{display:inline-block;background:#eee;color:#000;border-radius:99px;padding:10px 24px;margin-bottom:12px;font-size:17px}
 #indw .ir{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 0}#indw .ir button{border:0;background:none;font-weight:400;font-size:19px;padding:8px 4px}#indw .ir button:nth-child(2){flex:1;text-align:left}#indw .ir button:nth-child(3){background:#444;width:30px;height:30px;padding:0;border-radius:50%;font-size:16px}#indw .ir p{width:100%;margin:0;color:#999;font-size:15px}
 #indw em{font-style:normal;font-size:11px;background:#0a2a1c;color:#22ab67;padding:2px 8px;border-radius:5px}
@@ -297,8 +294,32 @@ body>#order #cx{height:54px;padding:0;border-radius:16px;background:var(--dn);co
 #cfg nav{border-color:var(--s3)}#cfg nav button{color:var(--mu)}#cfg nav button.sel{background:var(--s2);color:#fff}
 #cfg section button,#cfg header button,#cfgno,#fibw button,#fibw select,#indw button{background:var(--s2);border-color:var(--s3);color:var(--fg)}
 #cfg header,#cfg footer{background:var(--bg)}#cfgok,#fibw #fok{background:var(--a);color:#fff;border-color:var(--a)}
-#indw .card,#iq{background:var(--s1);border:1px solid var(--s3)}#indw .pill{background:var(--a);color:#fff}#indw .ir{border-bottom:1px solid var(--s2)}#indw .ir button{background:none}#indw .ir button:nth-child(3){background:var(--s3)}
-#frows input[type=number],#indw input[type=time]{background:var(--s1);border-color:var(--s3);color:var(--fg)}
+#iq{background:var(--s1);border:1px solid var(--s3)}#indw .pill{background:var(--a);color:#fff}#indw .ir{border-bottom:1px solid var(--s2)}#indw .ir button{background:none}#indw .ir button:nth-child(3){background:var(--s3)}
+#frows input[type=number]{background:var(--s1);border-color:var(--s3);color:var(--fg)}
+
+/* Indikator-Einstellungen und Killzones */
+#indw header{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;gap:10px;flex:none;padding:12px 16px}#indw header b{font-size:18px;font-weight:700;letter-spacing:-.01em;text-align:center}
+#indw header button{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:var(--s2)}
+#indw .set{display:flex;flex-direction:column;gap:12px;width:100%;max-width:480px;margin:0 auto;padding:4px 2px 8px}
+#indw .card{display:flex;flex-direction:column;padding:16px;background:var(--s1);border:1px solid var(--s2);border-radius:22px}
+#indw .rw{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:34px;font-size:15px;font-weight:600}#indw .rw+.rw{margin-top:12px;padding-top:12px;border-top:1px solid var(--s2)}
+#indw .set small{display:block;margin-top:3px;font-size:12.5px;font-weight:500;color:var(--mu)}
+#indw .set input[type=checkbox]{-webkit-appearance:none;appearance:none;flex:none;width:50px;height:30px;margin:0;padding:3px;border:0;border-radius:15px;background:var(--s3);transition:background .2s}#indw .set input[type=checkbox]::before{content:"";display:block;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0006;transition:transform .2s}
+#indw .set input[type=checkbox]:checked{background:var(--a)}#indw .set input[type=checkbox]:checked::before{transform:translateX(20px)}
+#indw .set input[type=number]{width:92px;height:42px;padding:0 12px;border-radius:13px;background:var(--bg);font-size:16px;font-weight:600;text-align:center}
+#indw .rw input[type=color]{-webkit-appearance:none;appearance:none;flex:none;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:none;box-shadow:0 0 0 3px var(--s1),0 0 0 4.5px var(--s3)}#indw input[type=color]::-webkit-color-swatch-wrapper{padding:0}#indw input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}
+#kzday{position:relative;height:38px;margin-top:12px;border-radius:12px;background:var(--bg);overflow:hidden}#kzday i{position:absolute;top:5px;bottom:5px;min-width:3px;border-radius:7px;background:var(--f);opacity:.92}
+#indw .kzh{display:flex;justify-content:space-between;margin-top:7px;font-size:11px;font-weight:500;color:var(--mu);font-variant-numeric:tabular-nums}
+#indw .kz{transition:opacity .2s}#indw .kz .kt{display:flex;align-items:center;gap:13px;font-size:16px;font-weight:650}#indw .kz .kt label{flex:1;min-width:0}
+#indw .kz .kc{flex:none;display:grid;place-items:center;width:34px;height:34px;margin:-2px;padding:0;border:0;border-radius:50%;background:none}#indw .kc::before,#indw .kp button::before,#indw .kp label::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--f);box-shadow:0 0 0 3px var(--s1),0 0 0 4.5px var(--f)}
+#indw .kz .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}#indw .kz.aus .two,#indw .kz.aus .kc{opacity:.4}
+#indw .tm{position:relative;display:block;min-width:0}#indw .tm b{position:absolute;left:14px;top:10px;font-size:12.5px;font-weight:500;color:var(--mu);pointer-events:none}
+#indw .tm input{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;height:64px;margin:0;padding:22px 8px 2px 12px;border:1px solid var(--s3);border-radius:14px;background:var(--bg);color:var(--fg);font-size:17px;font-weight:650;text-align:left;font-variant-numeric:tabular-nums}#indw .tm input:focus{outline:0;border-color:var(--a);box-shadow:0 0 0 3px #3d6bff38}
+#indw .tm input::-webkit-date-and-time-value{margin:0;text-align:left}#indw .tm{overflow:visible}#indw .tm input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:auto;height:auto;margin:0;padding:0;opacity:0}
+#indw .kp{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:14px;padding:8px 4px;border-radius:16px;background:var(--bg)}#indw .kp button,#indw .kp label{position:relative;display:grid;place-items:center;height:38px;padding:0;border:0;background:none}
+#indw .kp :is(button,label)::before{box-shadow:inset 0 0 0 1px #ffffff30}#indw .kp :is(button,label).on::before{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--fg)}#indw .kp label::before{background:conic-gradient(#f23645,#e6b800,#4caf50,#00a3c4,#2962ff,#9c27b0,#f23645)}#indw .kp input{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;opacity:0}
+#indw .note{margin:2px 4px;text-align:center}
+@media(prefers-reduced-motion:reduce){#indw .set input,#indw .set input::before{transition:none!important}}
 
 /* Start und Sessions */
 #nav{background:var(--s1);border-color:var(--s2);gap:4px;padding:10px 6px}
@@ -756,7 +777,7 @@ const iw=document.createElement('div');iw.id='indw';iw.hidden=true;document.body
 const INAMES={kz:['ICT Killzones','Killzones','Zeigt die Sessions als Kästen mit Hoch und Tief.'],pd:['Vortag Hoch/Tief','PDH/PDL','Markiert Hoch und Tief des letzten Tages.'],pw:['Vorwoche Hoch/Tief','PWH/PWL','Markiert Hoch und Tief der letzten Woche.'],
 vwap:['VWAP','VWAP','Volumengewichteter Durchschnittspreis, startet jeden Tag um 18:00 neu.'],ema:['Gleitende Durchschnitte (EMA)','EMA','Drei EMA-Linien, voreingestellt 9, 21 und 200.'],orb:['Opening Range','ORB','Hoch und Tief der ersten Minuten nach 09:30, bis 16:00.'],fvg:['Fair Value Gaps','FVG','Lücken zwischen drei Kerzen, die noch nicht gefüllt wurden.'],opens:['Midnight und NY Open','Opens','Eröffnungspreis um 00:00 und 09:30 New York.'],piv:['Pivot-Punkte','Pivots','P, R1, R2, S1, S2 aus dem Vortag.'],bb:['Bollinger Bänder','BB','Durchschnitt mit Schwankungsband.'],vol:['Volumen','Volumen','Volumen je Kerze unten im Chart.'],rsi:['RSI','RSI','Relative-Stärke-Index in einem eigenen Feld, Marken bei 70 und 30.']};
 const SET={pd:[['pdc','Farbe']],pw:[['pwc','Farbe']],vwap:[['vwapc','Farbe'],['vwapb','Bänder (1 und 2 Standardabweichungen)']],ema:[['e1','Länge 1'],['e1c','Farbe 1'],['e2','Länge 2'],['e2c','Farbe 2'],['e3','Länge 3 (0 = aus)'],['e3c','Farbe 3']],orb:[['orbm','Minuten ab 09:30'],['orbc','Farbe']],fvg:[['fvgu','Farbe aufwärts'],['fvgd','Farbe abwärts'],['fvgf','Auch gefüllte zeigen']],opens:[['moc','Farbe Midnight'],['nyc','Farbe NY Open']],piv:[['pivc','Farbe']],bb:[['bbn','Länge'],['bbm','Abweichung'],['bbc','Farbe']],vol:[['volu','Farbe aufwärts'],['vold','Farbe abwärts']],rsi:[['rsin','Länge'],['rsic','Farbe']]};
-const field=([k,t])=>{const v=IND[k];return`<label>${t}<input data-k="${k}" ${typeof v=='boolean'?'type="checkbox" '+(v?'checked':''):typeof v=='number'?`type="number" min="0" value="${v}"`:`type="color" value="${v}"`}></label>`};
+const field=([k,t])=>{const v=IND[k];return`<label class="rw">${t}<input data-k="${k}" ${typeof v=='boolean'?'type="checkbox" '+(v?'checked':''):typeof v=='number'?`type="number" inputmode="decimal" min="0" value="${v}"`:`type="color" value="${v}"`}></label>`};
 IND.hide=IND.hide||{};IND.fav=IND.fav||{};let lsel=null,lopen=null;
 const isave=()=>{store2('ind',IND);leg();draw()};
 const ICO={eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',off:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM4 20L20 4"/>',set:'<path d="M7 4h10l5 8-5 8H7l-5-8z"/><circle cx="12" cy="12" r="3"/>',del:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'};
@@ -767,15 +788,27 @@ function leg(){lg.innerHTML='';setTimeout(placeFav);const on=Object.keys(INAMES)
   if(lsel==k||IND.hide[k])r.append(btn(svg(IND.hide[k]?ICO.off:ICO.eye),'Ein- oder ausblenden',()=>{IND.hide[k]=!IND.hide[k];isave()}));
   if(lsel==k)r.append(btn(svg(ICO.set),'Einstellungen',()=>{iopen(k);iw.hidden=false}),btn(svg(ICO.del),'Entfernen',()=>{IND[k]=false;IND.hide[k]=false;lsel=null;isave()}));lg.append(r)}
  lg.append(btn(open?'⌃':'⌄ '+on.length+' Indikatoren','Liste ein- oder ausklappen',()=>{lopen=!open;lsel=null;leg()}))}
-const head=(t,back)=>`<header><button id="ib" aria-label="Zurück" style="visibility:${back?'visible':'hidden'}">‹</button><b>${t}</b><button id="ix" aria-label="Schließen">✕</button></header>`;
+const head=(t,back)=>`<header><button id="ib" aria-label="Zurück" style="visibility:${back?'visible':'hidden'}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b>${t}</b><button id="ix" aria-label="Schließen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>`;
 function wire(){$('ix').onclick=()=>{iw.hidden=true;draw()};$('ib').onclick=ilist}
 function ilist(){iw.innerHTML=head('Technische Daten',false)+'<section><input id="iq" type="search" placeholder="Suchen"><span class="pill">Indikatoren</span><div id="il"></div></section>';wire();
  for(const k of Object.keys(INAMES).sort((a,b)=>!!IND.fav[b]-!!IND.fav[a])){const r=document.createElement('div');r.className='ir';r.innerHTML=`<button aria-label="Favorit">${IND.fav[k]?'★':'☆'}</button><button>${INAMES[k][0]}${IND[k]?' <em>AKTIV</em>':''}</button><button aria-label="Info">?</button><p hidden>${INAMES[k][2]}</p>`;
   const[s,n,q,p]=r.children;s.onclick=()=>{IND.fav[k]=!IND.fav[k];store2('ind',IND);ilist()};n.onclick=()=>{IND[k]=true;IND.hide[k]=false;iw.hidden=true;isave()};q.onclick=()=>p.hidden=!p.hidden;$('il').append(r)}
  $('iq').oninput=e=>{for(const r of $('il').children)r.hidden=!r.children[1].textContent.toLowerCase().includes(e.target.value.toLowerCase())}}
-function iopen(k){const body=k=='kz'?`<label>Hoch bis zur nächsten gleichen Session<input type="checkbox" data-k="ext" ${IND.ext?'checked':''}></label>`+IND.s.map(([n,on,f,t,c],i)=>`<div class="kz" data-i="${i}"><label><b>${n}</b><input type="checkbox" ${on?'checked':''}></label><div>von <input type="time" value="${f}"> bis <input type="time" value="${t}"> <input type="color" value="${c}"></div></div>`).join('')+'<small>Zeiten in New Yorker Zeit</small>':SET[k].map(field).join('');
- iw.innerHTML=head(INAMES[k][0],true)+'<section><div class="card">'+body+'</div></section>';wire()}
-iw.onchange=e=>{const i=e.target,row=i.closest('.kz');if(row){const s=IND.s[row.dataset.i],[on,f,t,c]=row.querySelectorAll('input');s[1]=on.checked?1:0;s[2]=f.value||s[2];s[3]=t.value||s[3];s[4]=c.value}else if(i.dataset.k)IND[i.dataset.k]=i.type=='checkbox'?i.checked:i.type=='number'?Math.min(1000,Math.max(0,+i.value||0)):i.value;else return;store2('ind',IND);draw()};
+function iopen(k){iw.innerHTML=head(INAMES[k][0],true)+'<section><div class="set">'+(k=='kz'?kzhtml():'<div class="card">'+SET[k].map(field).join('')+'</div><small class="note">'+INAMES[k][2]+'</small>')+'</div></section>';wire();if(k=='kz')kzsync()}
+// Killzones: Tagesleiste, je Session eine Karte
+const KPAL=PAL.map(c=>c=='#ffb020'?'#e6b800':c);
+const kzhtml=()=>`<div class="card"><div class="rw">Handelstag<small>New Yorker Zeit</small></div><div id="kzday"></div><div class="kzh"><span>18:00</span><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span></div></div>`
+ +IND.s.map(([n,on,f,t],i)=>`<div class="card kz" data-i="${i}"><div class="kt"><button class="kc" aria-label="Farbe ${n}" aria-expanded="false"></button><label for="kz${i}">${n}<small></small></label><input type="checkbox" id="kz${i}" data-f="1" aria-label="${n} anzeigen" ${on?'checked':''}></div><div class="kp" hidden>${KPAL.map(c=>`<button data-c="${c}" style="--f:${c}" aria-label="Farbe ${c}"></button>`).join('')}<label><input type="color" data-f="4" aria-label="Eigene Farbe"></label></div><div class="two"><label class="tm"><b>Beginn</b><input type="time" data-f="2" value="${f}"></label><label class="tm"><b>Ende</b><input type="time" data-f="3" value="${t}"></label></div></div>`).join('')
+ +`<div class="card"><label class="rw"><span>Hoch verlängern<small>Linie bis zur nächsten gleichen Session</small></span><input type="checkbox" data-k="ext" ${IND.ext?'checked':''}></label></div>`;
+function kzsync(){const M=1440,bars=[];for(const el of iw.querySelectorAll('.kz')){const[n,on,f,t,c]=IND.s[el.dataset.i],a=mins(f),len=(mins(t)-a+M)%M,h=Math.floor(len/60),m=len%60;
+  el.classList.toggle('aus',!on);el.style.setProperty('--f',c);el.querySelector('small').textContent=!len?'Beginn und Ende sind gleich':!on?'Ausgeblendet':[h&&h+' Std.',m&&m+' Min.'].filter(Boolean).join(' ');
+  let own=true;for(const b of el.querySelectorAll('[data-c]')){const hit=b.dataset.c==c;b.classList.toggle('on',hit);if(hit)own=false}const ci=el.querySelector('[type=color]');ci.value=c;ci.parentNode.classList.toggle('on',own);
+  if(on&&len){const s=(a-1080+M)%M;for(const[x0,l]of s+len>M?[[s,M-s],[0,s+len-M]]:[[s,len]])bars.push(`<i style="left:${x0/M*100}%;width:${l/M*100}%;--f:${c}" title="${n}"></i>`)}}
+ $('kzday').innerHTML=bars.join('')}
+iw.addEventListener('click',e=>{const el=e.target.closest('.kz');if(!el)return;const kp=el.querySelector('.kp'),kc=el.querySelector('.kc'),c=e.target.closest('[data-c]');
+ if(e.target.closest('.kc')){const open=kp.hidden;for(const o of iw.querySelectorAll('.kz')){o.querySelector('.kp').hidden=true;o.querySelector('.kc').setAttribute('aria-expanded',false)}kp.hidden=!open;kc.setAttribute('aria-expanded',open)}
+ else if(c){IND.s[el.dataset.i][4]=c.dataset.c;store2('ind',IND);kzsync();draw()}});
+iw.onchange=e=>{const i=e.target,row=i.closest('.kz');if(row){const s=IND.s[row.dataset.i],f=+i.dataset.f;if(f==1)s[1]=i.checked?1:0;else if(i.value)s[f]=i.value;else i.value=s[f];kzsync()}else if(i.dataset.k)IND[i.dataset.k]=i.type=='checkbox'?i.checked:i.type=='number'?Math.min(1000,Math.max(0,+i.value||0)):i.value;else return;store2('ind',IND);draw()};
 document.addEventListener('pointerdown',e=>{if(lsel&&!e.target.closest('#leg,#indw')){lsel=null;leg()}},true);
 $('indb').onclick=()=>{ilist();iw.hidden=false};leg();
 
