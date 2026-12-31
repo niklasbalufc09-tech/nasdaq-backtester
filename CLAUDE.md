@@ -4,6 +4,7 @@ Antworte auf Deutsch (du-Form). Die App wird auf dem iPhone benutzt.
 
 ## Aufbau
 - `index.html`: die ganze App (CSS, HTML, Vanilla JS mit Canvas). Kein Build, keine Abhängigkeiten außer Google Fonts.
+- `sw.js`: Offline-Modus der Webseite (GitHub Pages). Mit Internet kommt immer die neueste `index.html`, sonst die zuletzt geladene. Neue Dateien, die offline gebraucht werden, dort eintragen und `CACHE` hochzählen.
 - Alles JavaScript steht in einem `<script>`; spätere Abschnitte überschreiben bzw. umhüllen frühere Funktionen (`fill`, `draw`, `show`).
 - `window.claude` (Konto-Speicherung) gibt es nur, wenn die Seite in Claude läuft. Sonst wird in `localStorage` gespeichert.
 - Zeiten sind New Yorker Wandzeit als Epochensekunden; ein Handelstag beginnt um 18:00.

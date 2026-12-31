@@ -984,10 +984,11 @@ const PAGES={
  calc(){const f=(id,l,v)=>`<label>${l}<input id="${id}" type="number" inputmode="decimal" value="${v}"></label>`;
   return`<h1>Positionsrechner</h1><p class="sub">Wie viele Kontrakte passen zu deinem Risiko?</p><div class="box form2">${f('kk','Kontostand ($)',50000)}${f('kr','Risiko je Trade (%)',1)}${f('ks','Stop (Punkte)',20)}${f('kz','Ziel (Punkte)',40)}</div><div id="kout"></div>`},
  rules(){const R=read('rules',[]);return`<h1>Playbook</h1><p class="sub">Deine Regeln für jeden Trade.</p><div class="box">${R.map((v,i)=>`<div class="line"><span>${i+1}. ${esc(v)}</span><button data-del="${i}" aria-label="Regel löschen">✕</button></div>`).join('')||'<p>Noch keine Regeln. Zum Beispiel: höchstens 1 % Risiko je Trade.</p>'}</div><div class="add"><input id="rin" maxlength="140" placeholder="Neue Regel"><button id="radd">Hinzufügen</button></div>`},
- acc(){return`<h1>Konto</h1><div class="box who"><span class="ava">${esc((first()||'?')[0].toUpperCase())}</span><div><b>${esc(cloud.name||'Dein Claude-Konto')}</b><small>Du bist über Claude angemeldet. Ein eigenes Passwort brauchst du nicht.</small></div></div>${chip()}<div class="grid">${cell('Sessions',S.length)}${cell('Trades',rows().length)}</div>`}};
+ acc(){return`<h1>Konto</h1><div class="box who"><span class="ava">${esc((first()||'?')[0].toUpperCase())}</span><div><b>${esc(cloud.name||'Dein Claude-Konto')}</b><small>Du bist über Claude angemeldet. Ein eigenes Passwort brauchst du nicht.</small></div></div>${chip()}<div class="grid">${cell('Sessions',S.length)}${cell('Trades',rows().length)}</div>${offline==null?'':`<div class="box"><div class="line"><span>Ohne Internet nutzbar<small>${offline?'Die App startet auch im Funkloch.':'Öffne die App einmal mit Internet.'}</small></span><b class="${offline?'pos':''}">${offline?'Bereit':'Noch nicht'}</b></div></div>`}`}};
 const pick2=()=>`<select id="jsel" aria-label="Session wählen"><option value="">Alle Sessions</option>${S.map((s,i)=>`<option value="${esc(s.id)}"${jf==s.id?' selected':''}>${esc(title(s,i))}</option>`).join('')}</select>`;
 function calc(){const k=+$('kk').value,r=+$('kr').value,st=+$('ks').value,z=+$('kz').value,risk=k*r/100;if(!(risk>0&&st>0)){$('kout').innerHTML='';return}
  $('kout').innerHTML=[['MNQ',2,1],['NQ',20,4]].map(([n,pv,fee])=>{const q=Math.floor(risk/(st*pv+fee));return`<h3>${n} (${pv} $ je Punkt)</h3><div class="grid">${cell('Kontrakte',q)}${cell('Verlust am Stop',money(q*(st*pv+fee)),q?'neg':'')}${cell('Gewinn am Ziel',money(q*Math.max(0,z*pv-fee)),q?'pos':'')}${cell('Risiko/Gewinn',z>0?'1 : '+num(z/st):'–')}</div>`}).join('')+'<p class="sub">Mit geschätzter Gebühr (MNQ 1 $, NQ 4 $), ohne Slippage.</p>'}
+let offline=null;
 function renderPage(){const M=$('main');if(!M)return;if(jf&&!S.some(s=>s.id==jf))jf='';
  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p==page));
  $('pg-bt').hidden=page!='bt';M.querySelector('#pg').hidden=page=='bt';
@@ -1065,6 +1066,10 @@ function details(s,i){const list=rows().filter(r=>r.s===s),F=figures(list),w=lis
  H.addEventListener('click',e=>{if(swiped){swiped=false;e.stopPropagation();e.preventDefault()}},true);
  tab.onclick=()=>set(false);if(read('navzu',false))H.classList.add('navzu')}
 renderFav();renderAll();openPage('start');fill();connect();
+// Offline-Modus (sw.js), nur auf der eigenen Webseite, nicht in Claude
+if('serviceWorker'in navigator&&!window.claude&&/^https?:$/.test(location.protocol)){const mark=async()=>{offline=!!(self.caches&&await caches.match('./'));renderPage()};
+ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(()=>{offline=false;navigator.serviceWorker.ready.then(mark)}).catch(()=>{});
+ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}
 </script>
 </body>
 </html>
