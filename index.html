@@ -583,7 +583,9 @@ function init(d,skip){if(d.n<2){$('info').textContent='Keine lesbaren Kurse gefu
  D=d;lim=D.n-1;cur=Math.floor(D.n/4);draws=[];trades=[];pos=null;ses=null;$('panel').hidden=true;if(document.body.dataset.v=='chart')go('home');let gap=Infinity;for(let i=1;i<Math.min(D.n,2000);i++)gap=Math.min(gap,D.t[i]-D.t[i-1]);
  $('tfs').innerHTML='';for(const[name,s]of TF){const b=document.createElement('button');b.textContent=name;b.dataset.s=s;b.disabled=s<gap;b.onclick=()=>setTf(s);$('tfs').append(b,' ')}
  setTf(Math.max(60,TF.find(a=>a[1]>=gap)?.[1]||604800));stats((demo?'Demodaten sind erfunden, keine echten Kurse. ':'')+D.n.toLocaleString('de')+' Kerzen geladen'+(skip?', '+skip+' Zeilen übersprungen':'')+'. ')}
-function setTf(s){tf=s;agg();document.querySelectorAll('#tfs button').forEach(b=>b.classList.toggle('on',+b.dataset.s==s));view={end:idx(D.t[cur])+5,n:100};draw();if(!RM.matches)cv.animate([{opacity:.2},{opacity:1}],{duration:240,easing:'ease-out'})}
+// Mit Order oder Trade bleibt rechts Platz für die Gewinn- und Verlustfläche
+const platz=n=>pos?Math.max(5,Math.round(n*.3)):5;
+function setTf(s){tf=s;agg();document.querySelectorAll('#tfs button').forEach(b=>b.classList.toggle('on',+b.dataset.s==s));view={end:idx(D.t[cur])+platz(100),n:100};draw();if(!RM.matches)cv.animate([{opacity:.2},{opacity:1}],{duration:240,easing:'ease-out'})}
 function idx(t){let a=0,b=A.length-1;while(a<b){const m=a+b+1>>1;if(A[m].t<=t)a=m;else b=m-1}return a}
 function xi(t){const i=idx(t),l=A.length-1;return i==l&&key(t,tf)!=key(A[l].t,tf)?l+(t-A[l].t)/tf:i}
 function ti(i){const l=A.length-1;i=Math.max(0,Math.round(i));return i>l?A[l].t+(i-l)*tf:A[i].t}
@@ -605,7 +607,7 @@ function draw(){hit=[];if(pos){toggle('tpb','TP',useTp=pos.tp!=null);toggle('slb
  x.font='11px Inter,system-ui';x.strokeStyle=col('--grid')||col('--line');x.fillStyle=col('--ct')||col('--fg');x.lineWidth=1;
  {const raw=(hi-lo)/6,u=10**Math.floor(Math.log10(raw)),st=u*[1,2,2.5,5,10].find(v=>v*u>=raw);const cy=Y(D.c[cur]),dg=st%1?2:0;for(let p=Math.ceil(lo/st)*st;p<hi;p+=st){const y=Y(p);if(y>12&&y<B-4&&Math.abs(y-cy)>24)x.fillText(p.toLocaleString('de-DE',{minimumFractionDigits:dg,maximumFractionDigits:dg}),R+6,y+4)}}
  axis(V,X,w,R,H,col);
- x.save();x.beginPath();x.rect(0,0,R,B);x.clip();drawInd(R);drawMore(R);for(const[i,b]of V){x.strokeStyle=col('--wick');x.fillStyle=col(b.c>=b.o?'--cu':'--cd');x.lineWidth=1;line(X(i),Y(b.h),X(i),Y(b.l));const q=[X(i)-w*.35,Y(Math.max(b.o,b.c)),Math.max(1,w*.7),Math.max(1,Math.abs(Y(b.o)-Y(b.c)))];x.fillRect(...q);x.strokeRect(...q)}
+ x.save();x.beginPath();x.rect(0,0,R,B);x.clip();crv(R);drawInd(R);drawMore(R);for(const[i,b]of V){x.strokeStyle=col('--wick');x.fillStyle=col(b.c>=b.o?'--cu':'--cd');x.lineWidth=1;line(X(i),Y(b.h),X(i),Y(b.l));const q=[X(i)-w*.35,Y(Math.max(b.o,b.c)),Math.max(1,w*.7),Math.max(1,Math.abs(Y(b.o)-Y(b.c)))];x.fillRect(...q);x.strokeRect(...q)}
  drawD();x.lineWidth=1.5;
  for(const t of pos&&!pos.pend&&!pos.draft?[...trades,pos]:trades){mark(t.t,t.e,t.d>0,t.d>0?'#2962ff':'#f23645');if(t.x!=null)mark(t.xt,t.x,t.d<0,'--wick')}
  x.restore();drawPane(R,B,H);{const c=D.c[cur],cy=Y(c),day=Math.floor((D.t[cur]+21600)/86400);let k=cur;while(k>0&&Math.floor((D.t[k]+21600)/86400)==day)k--;const ch=c-D.c[k];
@@ -623,9 +625,18 @@ function draw(){hit=[];if(pos){toggle('tpb','TP',useTp=pos.tp!=null);toggle('slb
   if(v!=null){const y=Y(v),usd=(v-pos.e)*pos.d*pos.pv*pos.qty,l=Math.abs(y-py)<26?Math.max(2,bx-134):bx;x.strokeStyle=clr2;x.setLineDash([5,4]);line(0,y,R,y);x.setLineDash([]);
    tag(k,l,y,104,name+' '+(usd<0?'−':'+')+de(Math.abs(usd))+' $',clr2);tag('x'+k,l+108,y,22,'×',clr2);x.lineWidth=1;const ly=free(y,11);plabel(R,ly,22,clr2);x.fillText(de(v),R+6,ly+4);if(k=='sl'){slx=l;sly=y}}
   else if(sel)tag(k,bx>=86?bx-(k=='tp'?42:84):bx,bx>=86?py:py+(k=='tp'?-30:30),38,name,clr2)}
- if(beOpen&&!pos.pend&&(c-pos.e)*pos.d>0)tag('be',pos.sl!=null?slx+134:Math.max(2,slx-44),sly,36,'BE','#2962ff')}}
+ if(beOpen&&!pos.pend&&(c-pos.e)*pos.d>0)tag('be',pos.sl!=null?slx+134:Math.max(2,slx-44),sly,36,'BE','#2962ff');crvT(R,B)}}
  if(cross){const[px,py]=cross,i=Math.round(first+px/w-.5),lab=fmt(ti(i));x.strokeStyle=$('xc').value;x.lineWidth=+$('xw').value;x.setLineDash([6,4]);line(px,0,px,B);line(0,py,R,py);x.setLineDash([]);x.font='11px Inter,system-ui';plabel(R,py,20,$('xc').value);x.fillStyle=$('xc').value;const tw=x.measureText(lab).width+10,tx=Math.max(0,Math.min(R-tw,px-tw/2));x.fillRect(tx,H-26,tw,20);x.fillStyle='#fff';x.fillText(de(hi-py/B*(hi-lo)),R+6,py+4);x.fillText(lab,tx+5,H-12)}
  function mark(t,p,up,c){const a=X(xi(t)),b=Y(p),s=up?1:-1;x.fillStyle=c[0]=='#'?c:col(c);x.beginPath();x.moveTo(a,b);x.lineTo(a-5,b+9*s);x.lineTo(a+5,b+9*s);x.fill()}}
+// Gewinn- und Verlustfläche der Order wie bei der Long/Short-Zeichnung, vom Einstieg bis zum rechten Rand
+const CRV=['#089981','#f23645'];
+function crvZ(R){if(!pos)return null;const l=Math.min(R,PX({t:pos.t})),y=PY(pos.e),g=pos.tp!=null?(pos.tp-pos.e)*pos.d:0,v=pos.sl!=null?(pos.e-pos.sl)*pos.d:0;return{l,y,g:g>0?g:0,v:v>0?v:0,ty:PY(pos.tp??pos.e),sy:PY(pos.sl??pos.e)}}
+function crv(R){const z=crvZ(R);if(!z)return;for(const[a,y,c]of[[z.g,z.ty,CRV[0]],[z.v,z.sy,CRV[1]]])if(a){x.fillStyle=c+(pos.pend||pos.draft?'26':'33');x.fillRect(z.l,Math.min(z.y,y),R-z.l,Math.abs(y-z.y))}}
+// Beschriftung: Verhältnis in der Fläche, Abstände zu Ziel und Stopp beim Einstellen. Nur wo Platz ist
+function crvT(R,B){const z=crvZ(R);if(!z||R-z.l<24)return;const s=pos.d,top=document.body.classList.contains('handel')?4:58,mx=(Math.max(0,z.l)+R)/2;x.font='600 11px Inter,system-ui';
+ const T=(t,y,c)=>{if(y-9<top||y+9>B-2)return;const w=x.measureText(t).width+14,l=Math.max(2,Math.min(R-w-4,mx-w/2));x.fillStyle=c;x.beginPath();x.roundRect(l,y-9,w,18,6);x.fill();x.fillStyle='#fff';x.fillText(t,l+7,y+4)};
+ if(z.g&&z.v){const k=Math.abs(z.ty-z.y)>=48?z.ty:Math.abs(z.sy-z.y)>=48?z.sy:null;if(k!=null)T((R-z.l>150?'Risiko/Gewinn':'R/R')+' 1 : '+de(z.g/z.v),(k+z.y)/2,k==z.ty?CRV[0]:CRV[1])}
+ if(act||pos.draft){const i=v=>de(v)+' Punkte · '+Math.round(v*4)+' Ticks · '+(v/pos.e*100).toFixed(2).replace('.',',')+' %';if(z.g)T('Ziel '+i(z.g),z.ty-s*24,CRV[0]);if(z.v)T('Stopp '+i(z.v),z.sy+s*24,CRV[1])}}
 // Zeitachse: runde Uhrzeiten, bei neuem Tag das Datum
 function axis(V,X,w,R,H,col){const p2=n=>String(n).padStart(2,'0'),dat=d=>p2(d.getUTCDate())+'.'+p2(d.getUTCMonth()+1)+'.',base=x.font;x.textAlign='center';let last=-99;
  if(tf>=86400){const n=Math.ceil(66/w);for(const[i,b]of V)if(i%n==0){const a=X(i);if(a>26&&a<R-26)x.fillText(dat(new Date((b.t+21600)*1000))+p2(new Date((b.t+21600)*1000).getUTCFullYear()%100),a,H-10)}}
@@ -678,7 +689,7 @@ function step(to){if(pos&&pos.draft){stats('Bestätige oder verwirf zuerst die O
   if(lq!=null&&(sl==null||(d>0?lq>sl:lq<sl))&&(d>0?D.l[cur]<=lq:D.h[cur]>=lq)){exit(d>0?Math.min(o,lq):Math.max(o,lq),D.t[cur]);continue}
   if(sl!=null&&(d>0?D.l[cur]<=sl:D.h[cur]>=sl))exit(d>0?Math.min(o,sl):Math.max(o,sl),D.t[cur]);
   else if(tp!=null&&(d>0?D.h[cur]>=tp:D.l[cur]<=tp))exit(tp,D.t[cur],true);if(pos)accPeak()}
- const i=idx(D.t[cur]),ve=gl?gl.to:view.end;if(i>ve-3||i<ve-view.n)glide(i+5);if(view.r){const c=D.c[cur],[l,h]=view.r;if(c<l||c>h){const m=(h-l)/2;view.r=[c-m,c+m]}}save();draw();if(trades.length>n0){const r=trades[trades.length-1].usd;$('info').textContent='Trade geschlossen: '+(r>0?'+':'')+money(r)}if(cur>=lim)finish()}
+ const i=idx(D.t[cur]),ve=gl?gl.to:view.end;const m=platz(view.n);if(i>ve-(pos?m*.6:3)||i<ve-view.n)glide(i+m);if(view.r){const c=D.c[cur],[l,h]=view.r;if(c<l||c>h){const m=(h-l)/2;view.r=[c-m,c+m]}}save();draw();if(trades.length>n0){const r=trades[trades.length-1].usd;$('info').textContent='Trade geschlossen: '+(r>0?'+':'')+money(r)}if(cur>=lim)finish()}
 function stop(){clearInterval(timer);timer=null;put('play','<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M8 5l11 7-11 7z"/></svg>')}
 function open(d){if(!D||!ses||ses.done||pos)return;const tick=v=>Math.round(v*4)/4,e=tick(D.c[cur])+d*.25,s=tick(+$('sl').value),t=tick(+$('tp').value);pos={d,e,t:D.t[cur],sl:s>0?e-d*s:null,tp:t>0?e+d*t:null,pv:+$('inst').value,qty:Math.max(1,Math.floor(+$('qty').value)||1),fee:Math.max(0,+$('fee').value||0)};save();draw()}
 function stats(msg=''){const n=trades.length,win=trades.filter(t=>t.pl>0),sum=a=>a.reduce((s,t)=>s+t.usd,0),loss=-sum(trades.filter(t=>t.pl<0));let eq=0,peak=0,dd=0;for(const t of trades){eq+=t.usd;peak=Math.max(peak,eq);dd=Math.max(dd,peak-eq)}
@@ -760,7 +771,7 @@ $('no').onclick=()=>{if(pos&&pos.draft){pos=null;act=null;save();stats()}documen
 function type(v){limit=v;$('lm').classList.toggle('sel',v);$('mk').classList.toggle('sel',!v);$('lpl').hidden=!v;if(v&&D&&ses)$('lp').value=Math.round(D.c[cur]*4)/4}
 function order(d){side=d;if(!D||!ses||ses.done){stats('Keine laufende Session. ');return}if(pos&&!pos.draft){stats('Schließe oder storniere zuerst die offene Order. ');return}
  const c=Math.round(D.c[cur]*4)/4,lp=Math.round(+$('lp').value*4)/4;if(limit&&!(lp>0)){stats('Gib einen Limitpreis ein. ');return}
- const pend=limit,at0=limit?((d>0?lp<c:lp>c)?lp:c-d*10):c+d*.25;pos={d,e:at0,t:D.t[cur],sl:useSl?at0-d*20:null,tp:useTp?at0+d*40:null,pv:2,qty:Math.max(1,Math.floor(+$('oq').value)||1),fee:1,pend,draft:true};
+ const pend=limit,at0=limit?((d>0?lp<c:lp>c)?lp:c-d*10):c+d*.25;pos={d,e:at0,t:D.t[cur],sl:useSl?at0-d*20:null,tp:useTp?at0+d*40:null,pv:2,qty:Math.max(1,Math.floor(+$('oq').value)||1),fee:1,pend,draft:true};{const i=idx(D.t[cur]),m=platz(view.n);if((gl?gl.to:view.end)-i<m)glide(i+m)}
  sel=true;beOpen=false;act='entry';save();stats('Stelle die Order im Chart ein und bestätige sie. ');draw()}
 $('buy').onclick=()=>order(1);$('sell').onclick=()=>order(-1);$('mk').onclick=()=>{type(false);if(pos&&pos.draft)order(pos.d);else draw()};$('lm').onclick=()=>{type(true);if(pos&&pos.draft)order(pos.d);else draw()};
 $('cx').onclick=()=>{if(!pos||!D)return;const pend=pos.pend;exit(D.c[cur],D.t[cur]);act=null;sel=false;beOpen=false;save();document.body.classList.remove('handel');$('trade').classList.remove('on');const r=trades[trades.length-1];stats(pend?'Limit-Order storniert. ':'Trade geschlossen: '+(r.usd>0?'+':'')+money(r.usd));draw()};
