@@ -1331,10 +1331,10 @@ function himmel(now=new Date()){const e=$('him');if(!e)return;const W=Math.round
 function uhr(now=new Date()){himmel(now);const e=$('uhr');if(!e)return;const w=nyNow(now),d=Math.floor(w/1440),m=w-d*1440,p2=n=>String(n).padStart(2,'0'),I=uhrInfo(w),offen=auf(w),pos=v=>((v-1080+1440)%1440)/14.4;
  // Wandzeit in echte Zeit umrechnen, damit auch die Zeitumstellung stimmt
  const echt=v=>{let r=now.getTime()+(v-w)*6e4;r+=(v-nyNow(new Date(r)))*6e4;return new Date(r)},in_=v=>dauer(Math.round((echt(v)-now)/6e4)),lokal=v=>{const r=echt(v);return(r-now>=864e5?TAG[r.getDay()]+' ':'')+r.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr bei dir'};
- const bars=I.L.map(([n,,f,b,c])=>{const a=pos(mins(f)),l=((mins(b)-mins(f)+1440)%1440)/14.4;return a+l>100?[[a,100-a,c],[0,a+l-100,c]]:[[a,l,c]]}).flat().map(([a,l,c])=>`<i style="left:${a}%;width:${l}%;--f:${c}"></i>`).join('');
+ const bars=I.L.map(([,,f,b])=>{const a=pos(mins(f)),l=((mins(b)-mins(f)+1440)%1440)/14.4;return a+l>100?[[a,100-a],[0,a+l-100]]:[[a,l]]}).flat().map(([a,l])=>`<i style="left:${a}%;width:${l}%;--f:var(--a)"></i>`).join('');
  const z=(c,a,b)=>`<div class="uz" style="--f:${c}"><span>${a}</span><small>${b}</small></div>`,T=feiTipp(w),frei=!offen&&(m<1080&&fei(d)||m>=1020&&fei(d+1)?.zu===0);
  put('uhr',`<div class="uk"><span><small>New York</small><b>${p2(Math.floor(m/60))}:${p2(m%60)}</b></span><em class="${offen?'an':''}">${offen?'Börse offen':frei?'Feiertag':wtag(d)&&m>=1020&&m<1080&&I.o-w<=60?'Pause':'Geschlossen'}</em></div><div class="ub">${bars}<u style="left:${pos(m)}%"></u></div>`
- +(offen?I.run.map(r=>z(r.c,r.n+' läuft','noch '+in_(r.w))).join(''):z('#8a93a8','Öffnet in '+in_(I.o),lokal(I.o)))+(I.next?z(I.next.c,(I.run.length?'Danach ':'Als Nächstes ')+I.next.n,'in '+in_(I.next.w)+', '+lokal(I.next.w)):'')
+ +(offen?I.run.map(r=>z('var(--a)',r.n+' läuft','noch '+in_(r.w))).join(''):z('#8a93a8','Öffnet in '+in_(I.o),lokal(I.o)))+(I.next?z('var(--a)',(I.run.length?'Danach ':'Als Nächstes ')+I.next.n,'in '+in_(I.next.w)+', '+lokal(I.next.w)):'')
  +(T?z(T[0].zu?'#ffb020':'#a855f7',T[0].n,T[1]+(T[0].zu&&T[2]*1440+T[0].zu>w?', '+lokal(T[2]*1440+T[0].zu):'')):''))}
 setInterval(()=>{if(document.body.dataset.v=='home'&&page=='start'&&!document.hidden)uhr()},10000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&page=='start')uhr()});
 // Trainingswoche: zählt abgeschlossene Trades je echtem Kalendertag
