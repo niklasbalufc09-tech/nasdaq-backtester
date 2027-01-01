@@ -397,7 +397,8 @@ body[data-v=new] #info{position:fixed;left:16px;right:16px;bottom:calc(88px + en
 .greet b{font-size:40px;font-weight:700;overflow-wrap:anywhere;width:fit-content;max-width:100%;padding-bottom:.08em;background:linear-gradient(95deg,#fff 20%,#7d9cff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .himmel{position:relative;isolation:isolate;box-sizing:border-box;min-height:212px;margin:-18px -14px 0;padding:20px 14px 84px}#him{position:absolute;z-index:-1;inset:0;width:100%;height:100%}#him .hk{fill:#fff;stroke:#fff;stroke-width:1.2}#him .hk .ho{fill:none}#him .hh1{fill:var(--bg)}#him .fu{animation:funkel 4s ease-in-out infinite}@keyframes funkel{50%{opacity:.25}}#main.rein #him :is(.hk,.hh1){animation:steig .7s var(--weich) backwards}#main.rein #him .hk{animation-delay:.08s}@keyframes steig{from{transform:translateY(60px)}}
 #home .himmel .date{color:#ffffffd9}.himmel .greet span{color:#fff;font-weight:400}.himmel .greet.solo span{font-size:34px;font-weight:700}.himmel .greet b{background:none;color:#fff}.himmel .greet{text-shadow:0 1px 14px #0a0d1459}
-#home .nz{display:flex;align-items:center;gap:11px;width:100%;height:auto;margin:10px 0 0;padding:11px 14px;border:1px solid var(--s2);border-radius:16px;background:var(--s1);color:var(--fg);text-align:left}#home .nz.heute{border-color:#f0364b66;background:#f0364b1a}.nz span{flex:1;min-width:0}.nz small i{font-style:normal}.nz small{display:block;font-size:12.5px;font-weight:500;color:var(--mu);font-variant-numeric:tabular-nums}.nz .ic{flex:none;width:18px;height:18px;color:var(--mu)}.nz b{display:block;margin-top:1px;font-size:14.5px;font-weight:650;line-height:1.25}@media(max-width:350px){.himmel .greet.solo span{font-size:29px}.nz small i{display:none}.nz b{font-size:14px}#home .nz{padding:11px 12px;gap:9px}}
+#home .vn{height:34px;margin:4px 0 0;padding:0 14px;border:1px solid #ffffff3d;border-radius:12px;background:#ffffff24;color:#fff;font-size:13.5px;font-weight:600}.vf label{display:block;margin-bottom:8px;font-size:13px;font-weight:500;color:var(--mu)}.vf div{display:flex;gap:8px}#main .vf input{flex:1;min-width:0;height:46px;padding:0 13px;border:1px solid var(--s3);border-radius:13px;background:var(--bg);color:var(--fg);font:inherit;font-size:16px}#main .vf input:focus{outline:0;border-color:var(--a)}#home .vf button{flex:none;height:46px;margin:0;padding:0 15px;border:0;border-radius:13px;background:var(--a);color:#fff;font-size:14.5px;font-weight:650}
+#home .nz{display:flex;align-items:center;gap:11px;width:100%;height:auto;margin:10px 0 0;padding:11px 14px;border:1px solid var(--s2);border-radius:16px;background:var(--s1);color:var(--fg);text-align:left}#home .nz.heute{border-color:#f0364b66;background:#f0364b1a}.nz span{flex:1;min-width:0}.nz small i{font-style:normal}.nz small{display:block;font-size:12.5px;font-weight:500;color:var(--mu);font-variant-numeric:tabular-nums}.nz .ic{flex:none;width:18px;height:18px;color:var(--mu)}.nz b{display:block;margin-top:1px;font-size:14.5px;font-weight:650;line-height:1.25}@media(max-width:350px){.himmel .greet.solo span{font-size:29px}.nz small i{display:none}.vf div{flex-wrap:wrap}#main .vf input,#home .vf button{flex:1 0 100%}.nz b{font-size:14px}#home .nz{padding:11px 12px;gap:9px}}
 #home #sessions .acts{display:flex;gap:6px}#home #sessions .acts .dl{flex:1;min-width:0}#home #sessions .acts .dots{flex:none;width:40px;padding:0;display:grid;place-items:center}.dots svg{width:18px;height:18px;fill:currentColor}
 #det{position:fixed;inset:0;z-index:40;overflow-y:auto;background:var(--bg);color:var(--fg);padding:calc(14px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px))}
 #det .dw{max-width:488px;margin:0 auto}#det header{display:flex;gap:12px;align-items:center}#det header div{min-width:0}#det h2{margin:0;font-size:22px;overflow-wrap:anywhere}#det small{display:block;color:var(--mu);font-size:12px}
@@ -682,7 +683,7 @@ $('file').onchange=e=>{$('menu').hidden=true;if(e.target.files.length)load(e.tar
 $('back2').onclick=()=>$('back').click();$('more').onclick=()=>{const m=$('menu');m.hidden=!m.hidden;m.style.top=($('more').getBoundingClientRect().bottom+6)+'px'};
 const at=v=>{const s=Date.parse(v+'Z')/1000;let a=0,b=D.n-1;while(a<b){const m=a+b+1>>1;if(D.t[m]<=s)a=m;else b=m-1}return a};
 const money=v=>v.toLocaleString('de',{style:'currency',currency:'USD'}),iso=t=>new Date(t*1000).toISOString().slice(0,16);
-const store2=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}if(['col','zone','ind','xc','xw','favtools','rules'].includes(k))prefsChanged()},read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}};
+const store2=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}if(['col','zone','ind','xc','xw','favtools','rules','vname'].includes(k))prefsChanged()},read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}};
 S=read('ses',[]);
 function go(v){document.body.dataset.v=v;if(v=='home')rein()}
 let reinT;function rein(){const m=$('main');m.classList.remove('rein');void m.offsetWidth;m.classList.add('rein');clearTimeout(reinT);reinT=setTimeout(()=>m.classList.remove('rein'),950)}
@@ -1112,7 +1113,7 @@ $('pen').addEventListener('click',()=>{lopen=false;lsel=null;leg()});
 renderFav();leg();fill();
 
 // ===== Konto und Speicherung =====
-const PREFS=['col','zone','ind','xc','xw','favtools','rules'];
+const PREFS=['col','zone','ind','xc','xw','favtools','rules','vname'];
 var cloud={col:null,pref:null,state:'wait',name:'',known:{},dirty:{},dead:read('dead',{}),timer:0,first:0,busy:false,prefsDirty:false,applying:false};
 const strip=s=>JSON.stringify(s,(k,v)=>k=='updated'?undefined:v),newId=()=>'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 function ensureIds(){S.forEach((s,i)=>{if(!s.id)s.id=newId();if(!s.created)s.created=Date.now()-(S.length-i);if(!s.updated)s.updated=1})}
@@ -1257,10 +1258,11 @@ function statStart(){sro&&sro.disconnect();sro=null;const cv=$('skc');if(!cv)ret
 const tradeLine=r=>`<div class="line"><span>${r.t.d>0?'Long':'Short'} ${r.t.qty||1}×<small>${esc(r.name)} · ${when(r.t.t)}</small></span><b class="${tone(r.t.usd)}">${sig(r.t.usd)}</b></div>`;
 const STATE={wait:['Verbinde mit deinem Konto …',''],ok:['In deinem Konto gespeichert','ok'],slow:['Konto antwortet noch nicht, vorerst auf diesem Gerät gespeichert','warn'],local:['Nur auf diesem Gerät gespeichert','warn'],full:['Speicher voll: lösche alte Sessions','warn']};
 const chip=()=>`<span class="chip ${STATE[cloud.state][1]}">${STATE[cloud.state][0]}</span>`;
-const first=()=>(cloud.name||'').trim().split(/\s+/)[0];
+// Selbst eingetragener Vorname, sonst der aus dem Claude-Konto
+const first=()=>read('vname','')||(cloud.name||'').trim().split(/\s+/)[0];
 const PAGES={
  start(){const h=new Date().getHours(),hi=h>=5&&h<11?'Guten Morgen':h>=11&&h<18?'Guten Tag':'Guten Abend',open=S.filter(s=>!s.done).sort((a,b)=>(b.updated||0)-(a.updated||0))[0];
-  return`<header class="himmel"><svg id="him" aria-hidden="true"></svg><p class="date">${new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})}</p><h1 class="greet${first()?'':' solo'}"><span>${hi}${first()?',':''}</span>${first()?' <b>'+esc(first())+'</b>':''}</h1></header><div id="nzl"></div>
+  return`<header class="himmel"><svg id="him" aria-hidden="true"></svg><p class="date">${new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})}</p><h1 class="greet${first()?'':' solo'}"><span>${hi}${first()?',':''}</span>${first()?' <b>'+esc(first())+'</b>':''}</h1>${first()?'':'<button type="button" class="vn" id="vnb">Vorname eintragen</button>'}</header><div id="nzl"></div>
   ${open?weiter(open):'<div class="box held"><b>Bereit für die nächste Session?</b><p>Wähle einen Zeitraum und handle ihn Kerze für Kerze nach.</p></div>'}
   <button class="${open?'zwei':'prim'}" data-new>Neue Session</button>
   <div class="box uhr" id="uhr"></div>${woche()}${regel()}${staerke()}`},
@@ -1281,7 +1283,7 @@ const PAGES={
  calc(){const f=(id,l,v)=>`<label>${l}<input id="${id}" type="number" inputmode="decimal" value="${v}"></label>`;
   return`<h1>Positionsrechner</h1><p class="sub">Wie viele Kontrakte passen zu deinem Risiko?</p><div class="box form2">${f('kk','Kontostand ($)',50000)}${f('kr','Risiko je Trade (%)',1)}${f('ks','Stop (Punkte)',20)}${f('kz','Ziel (Punkte)',40)}</div><div id="kout"></div>`},
  rules(){const R=read('rules',[]);return`<h1>Playbook</h1><p class="sub">Deine Regeln für jeden Trade.</p><div class="box">${R.map((v,i)=>`<div class="line"><span>${i+1}. ${esc(v)}</span><button data-del="${i}" aria-label="Regel löschen">✕</button></div>`).join('')||'<p>Noch keine Regeln. Zum Beispiel: höchstens 1 % Risiko je Trade.</p>'}</div><div class="add"><input id="rin" maxlength="140" placeholder="Neue Regel"><button id="radd">Hinzufügen</button></div>`},
- acc(){return`<h1>Konto</h1><div class="box who"><span class="ava">${esc((first()||'?')[0].toUpperCase())}</span><div><b>${esc(cloud.name||'Dein Claude-Konto')}</b><small>Du bist über Claude angemeldet. Ein eigenes Passwort brauchst du nicht.</small></div></div>${chip()}<div class="grid">${cell('Sessions',S.length)}${cell('Trades',rows().length)}</div>${offline==null?'':`<div class="box"><div class="line"><span>Ohne Internet nutzbar<small>${offline?'Die App startet auch im Funkloch.':'Öffne die App einmal mit Internet.'}</small></span><b class="${offline?'pos':''}">${offline?'Bereit':'Noch nicht'}</b></div></div>`}`}};
+ acc(){return`<h1>Konto</h1><div class="box who"><span class="ava">${esc((first()||'?')[0].toUpperCase())}</span><div><b>${esc(first()||'Dein Konto')}</b><small>${cloud.col?'Du bist über Claude angemeldet. Ein eigenes Passwort brauchst du nicht.':'Ein Passwort brauchst du nicht.'}</small></div></div><div class="box vf"><label for="vni">Dein Vorname</label><div><input id="vni" type="text" maxlength="20" autocomplete="given-name" autocapitalize="words" enterkeyhint="done" placeholder="Vorname" value="${esc(first())}"><button type="button" id="vns">Speichern</button></div></div>${chip()}<div class="grid">${cell('Sessions',S.length)}${cell('Trades',rows().length)}</div>${offline==null?'':`<div class="box"><div class="line"><span>Ohne Internet nutzbar<small>${offline?'Die App startet auch im Funkloch.':'Öffne die App einmal mit Internet.'}</small></span><b class="${offline?'pos':''}">${offline?'Bereit':'Noch nicht'}</b></div></div>`}`}};
 // ----- Startseite -----
 const TAG=['So','Mo','Di','Mi','Do','Fr','Sa'],dauer=m=>{const d=Math.floor(m/1440),h=Math.floor(m%1440/60),n=m%60;return d?d+(d==1?' Tag':' Tagen')+(h?' '+h+' Std.':''):h?h+' Std.'+(n?' '+n+' Min.':''):n+' Min.'};
 function weiter(s){const a=Date.parse(s.von+'Z')/1000,b=Date.parse(s.bis+'Z')/1000,at=s.at||a,q=Math.max(0,Math.min(1,(at-a)/(b-a))),d=new Date(at*1000),p2=n=>String(n).padStart(2,'0'),v=s.acc?aP(s.acc,s.trades||[]):(s.trades||[]).reduce((n,t)=>n+(t.usd||0),0);
@@ -1362,10 +1364,14 @@ function renderPage(){const M=$('main');if(!M)return;if(jf&&!S.some(s=>s.id==jf)
  if(page=='bt'){$('btchip').innerHTML=chip();const F=figures(rows());$('btk').innerHTML=S.length?`<div class="grid">${cell('Ergebnis',sig(F.eq),tone(F.eq))}${cell('Trefferquote',F.rate==null?'–':Math.round(F.rate)+' %')}${cell('Sessions',S.length)}${cell('Trades',F.n)}</div>`:'';
   $('btt').innerHTML=S.length?`<h3>Letzte Trades</h3><div class="box">${rows().slice(-5).reverse().map(tradeLine).join('')||'<p>Noch keine Trades.</p>'}</div>`:'';fit();return}
  const y=M.scrollTop;$('pg').innerHTML=PAGES[page]();M.scrollTop=y;if(page=='calc')calc();if(page=='start')uhr();statStart();fit()}
+function vSave(){store2('vname',$('vni').value.replace(/\s+/g,' ').trim());$('vni').blur();openPage('start')}
+$('pg').addEventListener('keydown',e=>{if(e.target.id=='vni'&&e.key=='Enter'){e.preventDefault();vSave()}});
 function openPage(p){page=p;$('pg').style.minHeight='';renderPage();$('main').scrollTop=0;rein()}
 for(const[p,n,ic]of NAV){const b=document.createElement('button');b.dataset.p=p;b.innerHTML=sv(ic)+'<span>'+n+'</span>';b.onclick=()=>openPage(p);$('nav').append(b)}
 $('pg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.hasAttribute('data-new'))return $('new').click();
+ if(b.id=='vnb'){openPage('acc');return $('vni').focus()}
+ if(b.id=='vns')return vSave();
  if(b.dataset.page)return openPage(b.dataset.page);
  if(b.dataset.i&&b.closest('.sb')){const k=b.closest('.sk');for(const o of k.querySelectorAll('.sb button')){o.classList.toggle('on',o==b);o.setAttribute('aria-pressed',o==b)}k.querySelector('.sd').innerHTML=sdet(sG[k.dataset.s][+b.dataset.i]);return}
  if(b.dataset.open){const s=S.find(s=>s.id==b.dataset.open);if(s){page='bt';show(s)}return}
