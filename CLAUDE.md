@@ -17,6 +17,7 @@ Antworte auf Deutsch (du-Form). Die App wird auf dem iPhone benutzt.
 - Order und offener Trade zeigen Gewinn- und Verlustfläche wie die Long/Short-Zeichnung (`crv`, `crvT`), dafür bleibt rechts Platz (`platz`).
 - Teilausstiege (`teil`) stehen in `pos.teile`, `pos.qty` ist der Rest. Herausgenommenes Geld zählt sofort zum Kontostand (`real`), in der Statistik bleibt es ein Trade (Ø-Ausstieg, Summe).
 - Nichts im Chart darf markierbar oder kopierbar sein.
+- Magnet (`fang`): Fadenkreuz und Zeichnungen springen sichtbar auf das nächste Hoch oder Tief in Fingernähe, ohne genaues Zielen. Pinsel und Text bleiben frei, beim Verschieben behält eine Zeichnung ihre Form.
 - Equal Highs/Lows: bis einschließlich 1h nie direkt nebeneinander liegende Hochs/Tiefs verbinden, über 1h (4h, D, W) schon.
 - Funded Account: Regeln der Anbieter stehen in `FIRMS` (mit Stand im Kommentar), jede Session speichert eine Kopie in `s.acc.r`. Größen ohne bestätigte Zahlen weglassen, nicht raten.
 - News-Kalender: Termine stehen in `ND`, nur aus amtlichen Quellen, nie geschätzt. Angezeigt werden nur Termin und Name, nie das Ergebnis (wäre Zukunft).

@@ -644,7 +644,7 @@ function draw(){hit=[];if(pos){toggle('tpb','TP',useTp=pos.tp!=null);toggle('slb
   if(v!=null){const y=Y(v),lang=dol((v-pos.e)*pos.d*pos.pv*pos.qty),text=eng||n&&li-pille(k,null,0,name,lang,f,0,'x')<LL?'':lang,w=pille(k,null,0,name,text,f,0,'x'+k),l=n?Math.max(2,li-w):Math.min(bx,R-w-4);if(n)li=l-5;pille(k,l,y,name,text,f,0,'x'+k,n?2:7);preis(v,f);if(k=='sl'){slx=l;slw=w;sly=y}}
   else if(sel){const w=pille(k,null,0,'','+ '+name,f),p=li-w>=LL;pille(k,p?li-w:bx,p?py:py+(k=='tp'?-27:27),'','+ '+name,f);if(p)li-=w+5}}
  if(beOpen&&!pos.pend&&(c-pos.e)*pos.d>0){const w=pille('be',null,0,'','BE','#2962ff');if(slx!=null&&!nS)pille('be',slx+slw+10+w>R?slx-w-6:slx+slw+10,sly,'','BE','#2962ff');else pille('be',Math.max(2,li-w),li-w>=2?py:py+27*pos.d,'','BE','#2962ff')}crvT(R,B)}}
- if(cross){const[px,py]=cross,i=Math.round(first+px/w-.5),lab=fmt(ti(i));x.strokeStyle=$('xc').value;x.lineWidth=+$('xw').value;x.setLineDash([6,4]);line(px,0,px,B);line(0,py,R,py);x.setLineDash([]);x.font='11px Inter,system-ui';plabel(R,py,20,$('xc').value);x.fillStyle=$('xc').value;const tw=x.measureText(lab).width+10,tx=Math.max(0,Math.min(R-tw,px-tw/2));x.fillRect(tx,H-26,tw,20);x.fillStyle='#fff';x.fillText(de(hi-py/B*(hi-lo)),R+6,py+4);x.fillText(lab,tx+5,H-12)}
+ if(cross){const mf=fang(...cross),[px,py]=mf?[mf.x,mf.y]:cross,i=mf?mf.n:Math.round(first+px/w-.5),lab=fmt(ti(i));x.strokeStyle=$('xc').value;x.lineWidth=+$('xw').value;x.setLineDash([6,4]);line(px,0,px,B);line(0,py,R,py);x.setLineDash([]);x.font='11px Inter,system-ui';plabel(R,py,20,$('xc').value);x.fillStyle=$('xc').value;const tw=x.measureText(lab).width+10,tx=Math.max(0,Math.min(R-tw,px-tw/2));x.fillRect(tx,H-26,tw,20);x.fillStyle='#fff';x.fillText(de(mf?mf.p:hi-py/B*(hi-lo)),R+6,py+4);x.fillText(lab,tx+5,H-12)}
  function mark(t,p,up,c){const a=X(xi(t)),b=Y(p),s=up?1:-1;x.fillStyle=c[0]=='#'?c:col(c);x.beginPath();x.moveTo(a,b);x.lineTo(a-5,b+9*s);x.lineTo(a+5,b+9*s);x.fill()}}
 // Gewinn- und Verlustfläche der Order wie bei der Long/Short-Zeichnung, vom Einstieg bis zum rechten Rand
 const CRV=['#089981','#f23645'];
@@ -855,9 +855,13 @@ let dsel=null,dcur=null,pend=[],dg=null,magnet=false,hideD=false,lockD=false,und
 const DEF={long:['#888888',1],short:['#888888',1],rect:['#4caf50',1],brush:['#22c1c3',2],hline:['#111111',2],trend:['#111111',2],ray:['#111111',1],fib:['#888888',1]};
 const norm=d=>{if(!d.p)d.p=d.k=='brush'?d.pts||[]:[d.a,d.b];return d};
 const PX=q=>(xi(q.t)+(q.f||0)-geo.first+.5)*geo.w,PY=p=>(geo.hi-p)/(geo.hi-geo.lo)*geo.B,PR=()=>cv.clientWidth-64;
-function at2(px,py){const i=geo.first+px/geo.w-.5,n=Math.max(0,Math.round(i));let p=geo.hi-py/geo.B*(geo.hi-geo.lo);
- if(magnet&&n<=idx(D.t[cur])){const b=bar(n);p=[b.o,b.h,b.l,b.c].reduce((a,v)=>Math.abs(v-p)<Math.abs(a-p)?v:a)}
- return{t:ti(n),f:i-n,p:Math.round(p*4)/4}}
+// Magnet: nächstes sichtbares Hoch oder Tief rund um den Finger (22 px links und rechts), nie rechts der letzten Kerze
+function fang(px,py){if(!magnet||!geo)return null;const last=idx(D.t[cur]),c=geo.first+px/geo.w-.5,r=Math.max(.5,22/geo.w),y=p=>(geo.hi-p)/(geo.hi-geo.lo)*geo.B;let m=null;
+ for(let n=Math.max(0,Math.ceil(c-r));n<=Math.min(last,Math.floor(c+r));n++){const b=bar(n),x=(n-geo.first+.5)*geo.w;if(x<0||x>PR())continue;
+  for(const p of[b.h,b.l]){const Y=y(p);if(Y<0||Y>geo.B)continue;const d=Math.hypot(x-px,Y-py);if(!m||d<m.d)m={d,n,p,x,y:Y}}}
+ return m}
+function punkt(px,py){const i=geo.first+px/geo.w-.5,n=Math.max(0,Math.round(i));return{t:ti(n),f:i-n,p:Math.round((geo.hi-py/geo.B*(geo.hi-geo.lo))*4)/4}}
+function at2(px,py){const m=fang(px,py);return m?{t:ti(m.n),f:0,p:m.p}:punkt(px,py)}
 const before=()=>snapD=JSON.stringify(draws);
 function commit(){if(JSON.stringify(draws)!=snapD){undoS.push(snapD);redoS=[];save()}draw()}
 function handles(d){const[a,b]=d.p,ax=PX(a),ay=PY(a.p);if(d.k=='brush')return[];
@@ -895,28 +899,28 @@ function drawD(){if(hideD)return;const R=PR();x.save();x.beginPath();x.rect(0,0,
    if(d==dsel){ptag(d.tp,g);ptag(a.p,'#777777');ptag(d.sl,rd)}}
   x.setLineDash([]);
   if(d==dsel&&!lockD){x.lineWidth=2;x.strokeStyle='#2962ff';x.fillStyle='#fff';for(const[,hx,hy]of handles(d)){x.beginPath();x.arc(hx,hy,7,0,7);x.fill();x.stroke()}}}
- if(dcur&&tool!='move'&&tool!='brush'){const{x:cx,y:cy}=dcur,q=at2(cx,cy);x.strokeStyle='#5b6fd6';x.lineWidth=1;x.setLineDash([4,4]);line(cx,0,cx,geo.B);line(0,cy,R,cy);x.setLineDash([]);x.fillStyle='#2962ff';x.beginPath();x.arc(cx,cy,3.5,0,7);x.fill();ptag(q.p,'#111111');txt(fmt(q.t),cx,geo.B-10,'#111111')}
+ if(dcur&&tool!='move'&&tool!='brush'){const m=fang(dcur.x,dcur.y),{x:cx,y:cy}=m||dcur,q=at2(dcur.x,dcur.y);x.strokeStyle='#5b6fd6';x.lineWidth=1;x.setLineDash([4,4]);line(cx,0,cx,geo.B);line(0,cy,R,cy);x.setLineDash([]);x.fillStyle='#2962ff';x.beginPath();x.arc(cx,cy,3.5,0,7);x.fill();if(m){x.strokeStyle='#2962ff';x.lineWidth=2;x.beginPath();x.arc(cx,cy,8,0,7);x.stroke()}ptag(q.p,'#111111');txt(fmt(q.t),cx,geo.B-10,'#111111')}
  x.restore();$('dbar').hidden=!dsel;$('redo').hidden=!redoS.length||!document.body.classList.contains('zeichnen')}
 function make(k,pts){const[col,w]=DEF[k],d={k,p:pts,col,w};
- if(k=='long'||k=='short'){const a=pts[0],s=k=='long'?1:-1,h=Math.round((geo.hi-geo.lo)*.12*4)/4;d.p=[a,at2(Math.min(PR()-10,PX(a)+90),PY(a.p))];d.tp=a.p+s*h;d.sl=a.p-s*h}if(k=='channel')d.off=-Math.round((geo.hi-geo.lo)*.14*4)/4;if(k=='text')d.text='Notiz';return d}
+ if(k=='long'||k=='short'){const a=pts[0],s=k=='long'?1:-1,h=Math.round((geo.hi-geo.lo)*.12*4)/4;d.p=[a,punkt(Math.min(PR()-10,PX(a)+90),PY(a.p))];d.tp=a.p+s*h;d.sl=a.p-s*h}if(k=='channel')d.off=-Math.round((geo.hi-geo.lo)*.14*4)/4;if(k=='text')d.text='Notiz';return d}
 function place2(){const q=at2(dcur.x,dcur.y);pend.push(q);const two=TWO.includes(tool);
  if(!two||pend.length==2){before();const d=make(tool,pend);draws.push(d);dsel=d;pend=[];live=null;dcur=null;pick('move');return commit()}draw()}
 const stopE=e=>{e.stopPropagation();e.preventDefault()};
 $('wrap').addEventListener('pointerdown',e=>{if(e.target!=cv||!D||!ses||!geo)return;const px=e.offsetX,py=e.offsetY;
  if(tool!='move'){stopE(e);cv.setPointerCapture(e.pointerId);
-  if(tool=='brush'){before();const d=make('brush',[at2(px,py)]);draws.push(d);dg={mode:'brush',d};return}
+  if(tool=='brush'){before();const d=make('brush',[punkt(px,py)]);draws.push(d);dg={mode:'brush',d};return}
   dg={mode:'cur',sx:px,sy:py,c:{...dcur},moved:false};return}
  if(hideD||hit.some(q=>px>=q.x&&px<=q.x+q.w&&py>=q.y&&py<=q.y+q.h)||px>PR()||py>geo.B)return;
  let h=dsel&&handles(dsel).find(q=>Math.hypot(q[1]-px,q[2]-py)<18),d=h?dsel:[...draws].reverse().find(q=>inside(norm(q),px,py));
  if(!d){if(dsel){dsel=null;draw()}return}
  stopE(e);cv.setPointerCapture(e.pointerId);dsel=d;before();if(!lockD)dg={mode:h?'h':'move',h:h&&h[0],d,sx:px,sy:py,o:JSON.parse(JSON.stringify(d))};draw()},true);
 $('wrap').addEventListener('pointermove',e=>{if(!dg||e.target!=cv)return;stopE(e);const px=e.offsetX,py=e.offsetY,d=dg.d;
- if(dg.mode=='brush'){d.p.push(at2(px,py));return draw()}
+ if(dg.mode=='brush'){d.p.push(punkt(px,py));return draw()}
  const dx=px-dg.sx,dy=py-dg.sy;if(Math.hypot(dx,dy)>6)dg.moved=true;if(!dg.moved)return;
  if(dg.mode=='cur'){dcur={x:Math.max(0,Math.min(PR(),dg.c.x+dx)),y:Math.max(0,Math.min(geo.B,dg.c.y+dy))};
   if(pend.length)live=make(tool,[pend[0],at2(dcur.x,dcur.y)]);return draw()}
- const o=dg.o,sh=q=>at2(PX(q)+dx,PY(q.p)+dy);
- if(dg.mode=='move'){d.p=o.p.map(sh);if(o.tp!=null){const m=d.p[0].p-o.p[0].p;d.tp=o.tp+m;d.sl=o.sl+m}}
+ const o=dg.o;
+ if(dg.mode=='move'){const a=o.p[0],ax=PX(a),ay=PY(a.p),m=d.k=='brush'||d.k=='text'?null:fang(d.k=='hline'?px:ax+dx,ay+dy),mx=m?m.x-ax:dx,my=m?m.y-ay:dy;d.p=o.p.map((q,j)=>m&&!j?{t:ti(m.n),f:0,p:m.p}:punkt(PX(q)+mx,PY(q.p)+my));if(o.tp!=null){const m=d.p[0].p-o.p[0].p;d.tp=o.tp+m;d.sl=o.sl+m}}
  else{const n=at2(px,py),h=dg.h,[a,b]=d.p,s=d.k=='long'?1:-1;
   if(h=='tp')d.tp=s>0?Math.max(n.p,a.p+.25):Math.min(n.p,a.p-.25);else if(h=='sl')d.sl=s>0?Math.min(n.p,a.p-.25):Math.max(n.p,a.p+.25);
   else if(h=='w')d.p[1]={...n,p:a.p};
@@ -957,7 +961,7 @@ const oldDraw=draw;draw=function(){oldDraw();if(dsel&&!draws.includes(dsel))dsel
  put('dlin',txt?'<b>Aa</b>':'<i style="border-top-width:'+(d.w||1)+'px;border-top-style:'+(d.dash?'dashed':'solid')+'"></i>');
  $('dcg').hidden=$('dcr').hidden=$('dord').hidden=!pos2;$('dcol').hidden=pos2||plain||d.k=='fib';$('dlin').hidden=pos2||plain;$('dset').hidden=d.k!='fib';
  $('dtext').hidden=!txt;if(txt&&document.activeElement!=$('dtext'))$('dtext').value=d.text||'Notiz'};
-$('mag').onclick=()=>{magnet=!magnet;$('mag').classList.toggle('on',magnet)};
+$('mag').onclick=()=>{magnet=!magnet;$('mag').classList.toggle('on',magnet);draw()};
 $('eye').onclick=()=>{hideD=!hideD;dsel=null;$('eye').classList.toggle('on',hideD);draw()};
 $('lock').onclick=()=>{lockD=!lockD;$('lock').classList.toggle('on',lockD);draw()};
 const jump2=(from,to)=>{if(!from.length)return;to.push(JSON.stringify(draws));draws=JSON.parse(from.pop());dsel=null;save();draw()};
