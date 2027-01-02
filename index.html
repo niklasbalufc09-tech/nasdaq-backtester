@@ -671,7 +671,7 @@ for(const[k,[n,p]]of Object.entries(IC)){const b=document.createElement('button'
 function pick(k){tool=k;document.querySelectorAll('#fav [data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k==k))}
 pick('move');
 const frac=e=>{const i=geo.first+e.offsetX/geo.w-.5;return{...pt(e.offsetX,e.offsetY),f:i-Math.round(i)}};
-const P=new Map();let drag=null,pinch=0;
+const P=new Map();let drag=null,pinch=0,zweiF=false,tippD=null;
 // Weiche Bewegung im Chart: Preisachse gleitet zur neuen Spanne, Ausschnitt rutscht nach
 const RM=matchMedia('(prefers-reduced-motion:reduce)');let ease=null,gl=null,nextf=0,weich=false; // weich: feste Höhe (view.r) rutscht einmal nach
 const again=()=>{if(!nextf)nextf=requestAnimationFrame(()=>{nextf=0;draw()})};
@@ -688,7 +688,7 @@ const style=()=>({col:$('dc').value,w:+$('dw').value||1,f:(+$('df').value||0)/10
 const area=e=>e.offsetX>cv.clientWidth-64?'y':e.offsetY>cv.clientHeight-30?'x':'',clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 cv.ondblclick=()=>{view.r=null;draw()};
 // Doppeltipp schaltet die automatische Höhe wieder an (Safari meldet dblclick nicht zuverlässig)
-{let a=null,l=null;cv.addEventListener('pointerdown',e=>{a=P.size>1?null:[e.offsetX,e.offsetY,performance.now()]});cv.addEventListener('pointerup',e=>{const n=performance.now(),q=a&&tool=='move'&&n-a[2]<300&&Math.hypot(e.offsetX-a[0],e.offsetY-a[1])<8?[e.offsetX,e.offsetY,n]:null;a=null;if(q&&l&&n-l[2]<350&&Math.hypot(q[0]-l[0],q[1]-l[1])<30){l=null;if(view.r){view.r=null;draw()}}else l=q})}
+{let a=null,l=null;cv.addEventListener('pointerdown',e=>{a=P.size>1?null:[e.offsetX,e.offsetY,performance.now()]});cv.addEventListener('pointerup',e=>{const n=performance.now(),q=a&&!zweiF&&tool=='move'&&n-a[2]<300&&Math.hypot(e.offsetX-a[0],e.offsetY-a[1])<8?[e.offsetX,e.offsetY,n]:null;a=null;if(q&&l&&n-l[2]<350&&Math.hypot(q[0]-l[0],q[1]-l[1])<30){l=null;if(view.r){view.r=null;draw()}}else l=q})}
 cv.onpointerdown=e=>{if(!D||!ses)return;cv.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.offsetX,e.offsetY]);
  const ab=q=>Math.abs(q.y+q.h/2-e.offsetY),t=pos&&!ses.done&&hit.filter(q=>e.offsetX>=q.x&&e.offsetX<=q.x+q.w&&e.offsetY>=q.y&&e.offsetY<=q.y+q.h).sort((a,b)=>ab(a)-ab(b))[0];
  if(t){const k=t.k=='label'?'entry':t.k;if(k=='ok'){$('yes').click();return}if(k=='close'){exit(D.c[cur],D.t[cur]);act=null;sel=false;beOpen=false;save();stats()}else if(k=='be'){pos.sl=pos.e;beOpen=false;act=null;save()}else if(k=='xtp'||k=='xsl'){pos[k.slice(1)]=null;act='entry';beOpen=false;sel=true;save()}else if(act){drag={z:'ord',k,x:e.offsetX,y:e.offsetY,moved:false,was:act};act=k;beOpen=k=='sl'}else{act=k;beOpen=k=='sl';if(k=='entry')sel=true}draw();return}
@@ -909,14 +909,22 @@ function make(k,pts){const[col,w]=DEF[k],d={k,p:pts,col,w};
 function place2(){const q=at2(dcur.x,dcur.y);pend.push(q);const two=TWO.includes(tool);
  if(!two||pend.length==2){before();const d=make(tool,pend);draws.push(d);dsel=d;pend=[];live=null;dcur=null;pick('move');return commit()}draw()}
 const stopE=e=>{e.stopPropagation();e.preventDefault()};
+// Finger im Chart zentral zählen (P). Ein zweiter Finger heißt immer Zoomen: angefangenes Zeichnen oder Verschieben wird zurückgenommen
+function dgWeg(){const g=dg;dg=null;tippD=null;if(!g)return;if(g.mode=='cur')dcur=g.c;else if(g.mode=='brush')draws=draws.filter(d=>d!=g.d);else{for(const k in g.d)delete g.d[k];Object.assign(g.d,g.o)}draw()}
+for(const ev of['pointerup','pointercancel'])addEventListener(ev,e=>{if(!P.delete(e.pointerId))return;pinch=0;if(zweiF&&!P.size&&tool!='move'&&pend.length&&dcur){live=make(tool,[pend[0],at2(dcur.x,dcur.y)]);draw()}},true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){dgWeg();P.clear();pinch=0;drag=null}});
 $('wrap').addEventListener('pointerdown',e=>{if(e.target!=cv||!D||!ses||!geo)return;const px=e.offsetX,py=e.offsetY;
+ if(e.isPrimary){if(P.size)dgWeg();P.clear();pinch=0;zweiF=false}P.set(e.pointerId,[px,py]);tippD=null;
+ if(P.size>1){zweiF=true;stopE(e);cv.setPointerCapture(e.pointerId);dgWeg();clearTimeout(ht);cross=drag=temp=null;pinch=0;return}
  if(tool!='move'){stopE(e);cv.setPointerCapture(e.pointerId);
   if(tool=='brush'){before();const d=make('brush',[punkt(px,py)]);draws.push(d);dg={mode:'brush',d};return}
   dg={mode:'cur',sx:px,sy:py,c:{...dcur},moved:false};return}
  if(hideD||hit.some(q=>px>=q.x&&px<=q.x+q.w&&py>=q.y&&py<=q.y+q.h)||px>PR()||py>geo.B)return;
  let h=dsel&&handles(dsel).find(q=>Math.hypot(q[1]-px,q[2]-py)<18),d=h?dsel:[...draws].reverse().find(q=>inside(norm(q),px,py));
  if(!d){if(dsel){dsel=null;draw()}return}
- stopE(e);cv.setPointerCapture(e.pointerId);dsel=d;before();if(!lockD)dg={mode:h?'h':'move',h:h&&h[0],d,sx:px,sy:py,o:JSON.parse(JSON.stringify(d))};draw()},true);
+ // Erst antippen wählt aus, dann lässt sie sich ziehen. Sonst verschiebt Wischen den Chart
+ if(d!=dsel||lockD){if(dsel&&d!=dsel){dsel=null;draw()}tippD={d,x:px,y:py,t:performance.now()};return}
+ stopE(e);cv.setPointerCapture(e.pointerId);before();dg={mode:h?'h':'move',h:h&&h[0],d,sx:px,sy:py,o:JSON.parse(JSON.stringify(d))};draw()},true);
 $('wrap').addEventListener('pointermove',e=>{if(!dg||e.target!=cv)return;stopE(e);const px=e.offsetX,py=e.offsetY,d=dg.d;
  if(dg.mode=='brush'){d.p.push(punkt(px,py));return draw()}
  const dx=px-dg.sx,dy=py-dg.sy;if(Math.hypot(dx,dy)>6)dg.moved=true;if(!dg.moved)return;
@@ -931,7 +939,7 @@ $('wrap').addEventListener('pointermove',e=>{if(!dg||e.target!=cv)return;stopE(e
   else if(o.tp!=null){const m=n.p-o.p[0].p;d.p=[n,{...o.p[1],p:n.p}];d.tp=o.tp+m;d.sl=o.sl+m}
   else if(h=='a')d.p[0]=n;else if(h=='b')d.p[1]=n;else if(h=='ab'){d.p[0]={...a,t:n.t,f:n.f};d.p[1]={...b,p:n.p}}else{d.p[1]={...b,t:n.t,f:n.f};d.p[0]={...a,p:n.p}}}
  draw()},true);
-for(const ev of['pointerup','pointercancel'])$('wrap').addEventListener(ev,e=>{if(!dg||e.target!=cv)return;stopE(e);const g=dg;dg=null;
+for(const ev of['pointerup','pointercancel'])$('wrap').addEventListener(ev,e=>{const T=tippD;tippD=null;if(T&&ev=='pointerup'&&e.target==cv&&performance.now()-T.t<400&&Math.hypot(e.offsetX-T.x,e.offsetY-T.y)<8&&draws.includes(T.d)){dsel=T.d;draw()}if(!dg||e.target!=cv)return;stopE(e);const g=dg;dg=null;
  if(g.mode=='cur'){if(!g.moved&&ev=='pointerup')place2();return}commit()},true);
 $('pen').addEventListener('click',()=>{pend=[];live=null;dcur=null;dsel=null;draw()});
 const bar2=document.createElement('div');bar2.id='dbar';bar2.hidden=true;bar2.innerHTML='<span id="dico"></span><input id="dtext" maxlength="60" aria-label="Text"><button id="dcol" class="sw" aria-label="Farbe"></button><button id="dcg" class="sw" aria-label="Farbe Ziel"></button><button id="dcr" class="sw" aria-label="Farbe Stopp"></button><button id="dlin" aria-label="Linie"></button><button id="dset" aria-label="Fibonacci-Stufen"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button><button id="dord"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-9M15 6h6v6"/></svg>Order</button><button id="ddel" aria-label="Löschen"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l.8 12.5h9.4L17.5 7M10 11v5M14 11v5"/></svg></button>';

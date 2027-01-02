@@ -15,6 +15,7 @@ Antworte auf Deutsch (du-Form). Die App wird auf dem iPhone benutzt.
 - Zeitrahmen von 15 s bis Weekly.
 - Chart weiß mit hohlen/schwarzen Kerzen, ohne Gitterlinien; Zeitachse nach links wischen macht die Kerzen dicker. Zoomen mit zwei Fingern ändert nur die Breite, nie die Höhe; die Höhe ändert nur die Preisachse.
 - Wischen verschiebt den Chart vom ersten Mal an frei in alle Richtungen, die Höhe bleibt dabei stehen (`view.r`). Automatische Höhe gilt nur, bis gewischt oder gezoomt wird; Doppeltipp schaltet sie wieder an.
+- Finger im Chart werden an einer Stelle gezählt (`P`, Capture auf `#wrap` und `window`). Zwei Finger heißen immer Zoomen, auch über Zeichnungen und mitten im Zeichnen (`dgWeg` nimmt Angefangenes zurück). Zeichnungen erst antippen, dann ziehen; Wischen über eine nicht gewählte verschiebt den Chart.
 - Order und offener Trade zeigen Gewinn- und Verlustfläche wie die Long/Short-Zeichnung (`crv`, `crvT`), dafür bleibt rechts Platz (`platz`).
 - Teilausstiege (`teil`) stehen in `pos.teile`, `pos.qty` ist der Rest. Herausgenommenes Geld zählt sofort zum Kontostand (`real`), in der Statistik bleibt es ein Trade (Ø-Ausstieg, Summe).
 - Nichts im Chart darf markierbar oder kopierbar sein.
