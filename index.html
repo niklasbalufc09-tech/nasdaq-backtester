@@ -536,6 +536,12 @@ body[data-v=chart] #info{animation:meldung .26s var(--weich);transition:opacity 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .kk p{margin:6px 0 0;font-size:13.5px;line-height:1.45;color:var(--mu)}.kk.warn{box-shadow:inset 0 0 0 1px var(--a)}.kk .kst:empty{display:none}.kst{display:block;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}.kst.bad{color:var(--dn)}.kk .kst{margin-top:10px}
 :is(.kk,#kq) [data-kl]{width:100%;height:46px;border-radius:14px;font-size:15px;font-weight:600}.kk [data-kl]{margin-top:14px}:is(.kk,#kq) [data-kl].neu{background:var(--a);color:#fff}#kq .hint{line-height:1.45}
+/* Ladebildschirm: laufende Kerzen, darunter Text und Balken */
+#lade{position:fixed;inset:0;z-index:60;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;background:radial-gradient(90% 55% at 50% 38%,#3d6bff2e,#3d6bff00),var(--bg);color:var(--fg);opacity:1;transition:opacity .28s}body[data-v]:not(#x):not(#y)>#lade:not([hidden]){display:flex!important}#lade[hidden]{display:none!important}#lade.weg{opacity:0;pointer-events:none}
+#lade .lk{display:flex;align-items:center;gap:9px;height:132px;margin-bottom:22px}#lade .lk i{position:relative;width:13px;height:var(--h);margin-top:var(--v);border-radius:4px;background:var(--up);box-shadow:0 0 22px #08998155;animation:lkerze 1.5s ease-in-out infinite alternate;animation-delay:var(--d);will-change:transform,opacity}#lade .lk i::before{content:"";position:absolute;left:50%;top:-15px;bottom:-15px;width:2px;margin-left:-1px;border-radius:1px;background:inherit}#lade .lk i.r{background:var(--dn);box-shadow:0 0 22px #f2364555}
+@keyframes lkerze{from{transform:translateY(9px) scaleY(.42);opacity:.35}to{transform:none;opacity:1}}
+#lade b{font-size:19px;font-weight:700;letter-spacing:-.01em}#lade small{min-height:20px;font-size:14px;font-weight:500;color:var(--mu);font-variant-numeric:tabular-nums}#lade .lb{position:relative;width:min(220px,60vw);height:5px;margin-top:16px;border-radius:3px;background:var(--s2);overflow:hidden}#lade .lb u{position:absolute;inset:0;border-radius:3px;background:linear-gradient(90deg,#3d6bff,#7aa0ff);transform-origin:0 50%;transform:scaleX(var(--p,0));transition:transform .2s}#lade.ohne .lb u{width:42%;transform:none;animation:lbalken 1.15s ease-in-out infinite}@keyframes lbalken{from{transform:translateX(-110%)}to{transform:translateX(250%)}}
+@media (prefers-reduced-motion:reduce){#lade .lk i{animation:none}#lade.ohne .lb u{animation:none;width:100%;opacity:.5}}
 </style>
 </head>
 <body data-v="home">
@@ -1640,8 +1646,17 @@ function kZeig(){for(const o of document.querySelectorAll('.kst')){o.textContent
 function kNeu(){kForm();if(page=='acc')renderPage()}
 {const r0=$('rnd').onclick;$('rnd').onclick=()=>{r0();if(kEcht()&&$('bis').value>kurs.bis)$('bis').value=kurs.bis;setupInfo()}}
 $('kq').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-kl'))return $('file').click();kWahl=b.dataset.kw;store2('kwahl',kWahl);kForm()});
+// Ladebildschirm: p = Anteil 0 bis 1, ohne p läuft der Balken durch
+const lade=document.createElement('div');lade.id='lade';lade.hidden=true;lade.setAttribute('role','status');lade.innerHTML='<div class="lk" aria-hidden="true">'+[[34,30,0],[52,14,1],[30,22,0],[58,2,0],[40,-12,1],[64,-20,0],[36,-34,0],[48,-26,1],[72,-40,0]].map(([h,v,r],i)=>`<i class="${r?'r':''}" style="--h:${h}px;--v:${v}px;--d:${(-i*.19).toFixed(2)}s"></i>`).join('')+'</div><b></b><small></small><div class="lb"><u></u></div>';document.body.append(lade);
+let ladeT=0,ladeN=0;
+function ladeAuf(titel,text,p){clearTimeout(ladeN);if(lade.hidden||lade.classList.contains('weg'))ladeT=performance.now();lade.hidden=false;lade.classList.remove('weg');lade.classList.toggle('ohne',p==null);if(p!=null)lade.style.setProperty('--p',p);lade.children[1].textContent=titel;lade.children[2].textContent=text}
+// Mindestens 0,6 s zeigen, damit es nicht nur aufblitzt
+function ladeZu(){clearTimeout(ladeN);ladeN=setTimeout(()=>{lade.classList.add('weg');ladeN=setTimeout(()=>{lade.hidden=true},300)},Math.max(0,600-(performance.now()-ladeT)))}
+const gemalt=()=>new Promise(r=>{const f=()=>{clearTimeout(z);setTimeout(r)},z=setTimeout(r,120);requestAnimationFrame(()=>requestAnimationFrame(f))});
+// Kurse holen, dann öffnen. Geht etwas schief, steht der Grund im Konto statt dass nichts passiert
+async function kAuf(s,tun){ladeAuf('Kurse werden geladen',kDat(s.von.slice(0,10))+' bis '+kDat(s.bis.slice(0,10)));try{await gemalt();if(await kHole(s)){await gemalt();tun()}}catch(e){kHin='Die Kurse konnten nicht geöffnet werden. Lade die Kursdatei noch einmal.';go('home');openPage('acc')}finally{ladeZu()}}
 // Liest CSV, auch mit gzip gepackt, und legt jeden Monat einzeln ab. Erst wenn alles da ist, ersetzt die neue Datei die alte
-async function kLaden(files){if(kSt&&!kSt.err)return;kSt={p:0};kHin='';kNeu();const id='k'+Date.now(),ges=files.reduce((a,f)=>a+f.size,0)||1;let da=0,n=0,t0=0,last=-Infinity,gap=Infinity,min=0,M=null,name='',ende=0,pause=performance.now();
+async function kLaden(files){if(kSt&&!kSt.err)return;kSt={p:0};kHin='';kNeu();ladeAuf('Kursdatei wird geladen','Das musst du nur einmal machen',0);const id='k'+Date.now(),ges=files.reduce((a,f)=>a+f.size,0)||1;let da=0,n=0,t0=0,last=-Infinity,gap=Infinity,min=0,M=null,name='',ende=0,pause=performance.now();
  const weg=async()=>{if(!M)return;const d=M.get(),o={t:d.t.slice(0,d.n)};for(const k of'ohlcv')o[k]=Float32Array.from(d[k].subarray(0,d.n));M=null;await kTx('readwrite',s=>s.put(o,id+'/'+name))};
  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{});
   for(const f of files.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}))){const kopf=new Uint8Array(await f.slice(0,2).arrayBuffer());let st=f.stream().pipeThrough(new TransformStream({transform(c,z){da+=c.byteLength;z.enqueue(c)}}));
@@ -1655,23 +1670,23 @@ async function kLaden(files){if(kSt&&!kSt.err)return;kSt={p:0};kHin='';kNeu();co
      if(!r.every(isFinite)||!(r[3]>0)||t<=last)continue;
      if(t>=ende){await weg();name=iso(t).slice(0,7);ende=Date.UTC(+name.slice(0,4),+name.slice(5))/1000;M=store()}
      if(!n)t0=t;else{const g=t-last;if(g<gap)gap=g;if(g==60)min++}last=t;n++;M.push(r)}
-    if(performance.now()-pause>90){kSt={p:Math.min(99,Math.floor(da/ges*100))};kZeig();await new Promise(r=>setTimeout(r));pause=performance.now()}
+    if(performance.now()-pause>90){kSt={p:Math.min(99,Math.floor(da/ges*100))};kZeig();ladeAuf('Kursdatei wird geladen',kSt.p+' %',kSt.p/100);await new Promise(r=>setTimeout(r));pause=performance.now()}
     if(done)break}}
   if(n<2)throw 0;await weg();const neu={id,n,von:iso(t0+21600).slice(0,10),bis:iso(last+21600).slice(0,10),gap,mix:gap<60&&min>n*.2};
   await kTx('readwrite',s=>s.put(neu,'info'));kurs=neu;kD=null;kWahl='echt';store2('kwahl',kWahl);kSt=null}
  catch(e){M=null;kSt={err:e===0?'In der Datei sind keine lesbaren Kurse.':e&&e.name=='QuotaExceededError'?'Auf dem Gerät ist zu wenig Speicher frei.':'Die Datei konnte nicht gelesen werden.'}}
- await kPutz().catch(()=>{});kNeu()}
+ await kPutz().catch(()=>{});kNeu();ladeZu()}
 // Reste alter oder abgebrochener Dateien entfernen
 function kPutz(){return kTx('readwrite',s=>{const r=s.getAllKeys();r.onsuccess=()=>{for(const k of r.result)if(k!='info'&&!(kurs&&k.startsWith(kurs.id+'/')))s.delete(k)}})}
 const kKey=s=>kurs?kurs.id+s.von.slice(0,10)+s.bis.slice(0,10):'';
 async function kHole(s){const los=++kLos;if(kD&&kD.key==kKey(s))return true;let L=[];
- if(kurs&&s.von.slice(0,10)>=kurs.von&&s.bis.slice(0,10)<=kurs.bis)L=await kTx('readonly',o=>o.getAll(IDBKeyRange.bound(kurs.id+'/'+iso(Date.parse(s.von+'Z')/1000-180*86400).slice(0,7),kurs.id+'/'+s.bis.slice(0,7)))).catch(()=>[]);
+ if(kurs&&s.von.slice(0,10)>=kurs.von&&s.bis.slice(0,10)<=kurs.bis)L=await kTx('readonly',o=>o.getAll(IDBKeyRange.bound(kurs.id+'/'+iso(Date.parse(s.von.slice(0,10))/1000-180*86400).slice(0,7),kurs.id+'/'+s.bis.slice(0,7)))).catch(()=>[]);
  if(los!=kLos)return false;
  if(!L.length){kHin=kurs?`Diese Session läuft vom ${kDat(s.von)} bis ${kDat(s.bis)}. Dafür fehlen die Kurse auf diesem Gerät. Lade die passende Kursdatei, dann geht es weiter.`:'Diese Session läuft mit echten Kursen. Lade die Kursdatei auch auf diesem Gerät, dann geht es weiter.';go('home');openPage('acc');return false}
  const n=L.reduce((a,m)=>a+m.t.length,0),d={n,key:kKey(s),gap:kurs.gap,t:new Float64Array(n)};for(const k of'ohlcv')d[k]=new Float32Array(n);let i=0;for(const m of L){for(const k of'tohlcv')d[k].set(m[k],i);i+=m.t.length}kD=d;return true}
-{const s0=show;show=function(s){if(!s.csv||kD&&kD.key==kKey(s)){kLos++;return s0(s)}kHole(s).then(ok=>{if(ok)show(s)});return false}}
-{const r0=$('range').onclick;$('range').onclick=async()=>{const von=$('von').value,bis=$('bis').value;if(!kEcht()||!von||!bis||von>=bis||Date.parse(bis)-Date.parse(von)>186*864e5)return r0();
- if(von<kurs.von||bis>kurs.bis){$('info').textContent=`Echte Kurse gibt es vom ${kDat(kurs.von)} bis ${kDat(kurs.bis)}.`;return}if(await kHole({von,bis}))r0()}}
+{const s0=show;show=function(s){if(!s.csv||kD&&kD.key==kKey(s)){kLos++;return s0(s)}kAuf(s,()=>show(s));return false}}
+{const r0=$('range').onclick;$('range').onclick=()=>{const von=$('von').value,bis=$('bis').value;if(!kEcht()||!von||!bis||von>=bis||Date.parse(bis)-Date.parse(von)>186*864e5)return r0();
+ if(von<kurs.von||bis>kurs.bis){$('info').textContent=`Echte Kurse gibt es vom ${kDat(kurs.von)} bis ${kDat(kurs.bis)}.`;return}kAuf({von,bis},r0)}}
 {const n0=$('new').onclick;$('new').onclick=()=>{n0();kForm()}}
 kWahl=read('kwahl','echt');kForm();kTx('readonly',s=>s.get('info')).then(k=>{if(k&&!kurs){kurs=k;kNeu()}return kSt?0:kPutz()}).catch(()=>{});
 </script>

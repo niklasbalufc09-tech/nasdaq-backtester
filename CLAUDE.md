@@ -22,6 +22,8 @@ Antworte auf Deutsch (du-Form). Die App wird auf dem iPhone benutzt.
 - News-Kalender: Termine stehen in `ND`, nur aus amtlichen Quellen, nie geschätzt. Angezeigt werden nur Termin und Name, nie das Ergebnis (wäre Zukunft).
 - Börsenfeiertage rechnet `jahr()` für jedes Jahr aus (Uhr, News, Statistik-Kalender). Staatstrauertage dort einzeln eintragen.
 - Echte Kurse: Der Nutzer wählt eine CSV-Datei (auch `.csv.gz`) unter „Konto“ oder „Neue Session“; `kLaden` legt sie monatsweise in IndexedDB ab, `kHole` lädt je Session nur die nötigen Monate. Sessions mit `s.csv` laufen auf echten Kursen, die anderen auf Demokursen. Zeiten ohne Zeitzone gelten als New Yorker Zeit, Kerzenbeginn.
+- Safari versteht `Date.parse` nur mit vollständigen ISO-Angaben: `2025-04-09` und `2025-04-09T09:30Z` gehen, `2025-04-09Z` nicht. Chromium merkt das nicht.
+- Was geladen wird, zeigt den Ladebildschirm (`ladeAuf`, `ladeZu`); Fehler dabei dem Nutzer erklären, nie stumm abbrechen.
 - Kursdateien nie ins Repository legen, es ist öffentlich.
 
 ## Vor dem Commit
