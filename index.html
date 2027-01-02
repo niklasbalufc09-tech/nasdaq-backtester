@@ -992,7 +992,10 @@ function drawInd(R){if(!D||!ses)return;const XL=i=>(xi(D.t[i])-geo.first)*geo.w,
  if(IND.kz&&!IND.hide?.kz&&tf<86400)for(const[name,on,from,to,clr]of IND.s){if(!on)continue;const a=mins(from),b=mins(to);if(a==b)continue;
   const L=spans('k'+from+to,t=>{const m=Math.floor(t%86400/60);return(a<b?m>=a&&m<b:m>=a||m<b)?Math.floor((t-a*60)/86400):null});
   for(let n=0;n<L.length&&L[n].i<=cur;n++){const c=upto(L[n]),next=L[n+1],end=IND.ext?XL(next&&next.i<=cur?next.i:cur):XR(c.j);if(Math.max(end,XR(c.j))<0||XL(c.i)>R)continue;
-   const l=XL(c.i),w=XR(c.j)-l,y=PY(c.h);x.fillStyle=clr+'26';x.fillRect(l,y,w,PY(c.l)-y);x.strokeStyle=x.fillStyle=clr;x.lineWidth=1;x.strokeRect(l,y,w,PY(c.l)-y);if(w>x.measureText(name).width)x.fillText(name,l+3,y-3);
+   const l=XL(c.i),w=XR(c.j)-l,y=PY(c.h);y2=PY(c.l);
+   // Keine senkrechten Ränder: sie lägen direkt an der ersten und letzten Kerze. Hoch und Tief als Linie, Name als Schild darüber
+   x.fillStyle=clr+'1c';x.fillRect(l,y,w,y2-y);x.strokeStyle=clr;x.lineWidth=1.5;line(l,y,l+w,y);line(l,y2,l+w,y2);x.lineWidth=1;
+   {x.font='600 10px Inter,system-ui';const b=x.measureText(name).width+12,v=Math.min(Math.max(l,4),R-b);if(Math.min(l+w,R)-Math.max(l,4)>=b-16){x.fillStyle='#fff';x.beginPath();x.roundRect(v,y-20,b,16,5);x.fill();x.fillStyle=clr+'33';x.fill();x.fillStyle='#2a3143';x.fillText(name,v+6,y-8.5)}x.font='10px Inter,system-ui'}
    if(IND.ext&&end>l+w)line(l+w,y,end,y)}}
  for(const[on,key,group,clr,tag]of[[IND.pd&&!IND.hide?.pd,'day',t=>Math.floor((t+21600)/86400),IND.pdc,'PD'],[IND.pw&&!IND.hide?.pw,'week',t=>Math.floor((t+280800)/604800),IND.pwc,'PW']]){if(!on)continue;const L=spans(key,group);x.strokeStyle=x.fillStyle=clr;x.lineWidth=1.5;
   if(tag=='PD'&&tf>=86400)continue;
