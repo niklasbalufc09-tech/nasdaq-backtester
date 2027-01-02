@@ -86,7 +86,7 @@ html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout
 #menu .file{display:none}
 body.handel #wrap canvas{width:100%}
 body>#order{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;max-width:520px;margin:0 auto;height:72%;z-index:25;display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:0 16px calc(10px + env(safe-area-inset-bottom,0px));background:#000;color:#ddd;border:0;border-radius:24px 24px 0 0;overflow:hidden;box-shadow:0 -6px 24px #0007}
-body>#order.mini{height:auto}body>#order.mini .mid{display:none}
+body>#order .qr{margin:0}body>#order.mini{height:auto}body>#order.mini.live .mid,body>#order.mini .mid>:not(.qr){display:none!important}
 body>#order button{flex:none;background:#000;color:#ddd;border-radius:12px}
 body>#order #grip{width:60px;height:22px;padding:0;margin:0 auto;background:linear-gradient(#999,#999) center/48px 5px no-repeat}
 #order h3{margin:0;font-size:19px}#order h3 span{background:#1596d6;color:#fff;border-radius:8px;padding:3px 6px;font-size:13px}
@@ -789,7 +789,7 @@ document.body.append($('order'));{const g=$('grip'),o=$('order');let y0=null,dy=
 g.onpointerdown=e=>{y0=e.clientY;dy=0;o.classList.add('zug');g.setPointerCapture(e.pointerId)};
 g.onpointermove=e=>{if(y0==null)return;dy=e.clientY-y0;o.style.transform='translateY('+Math.max(0,dy)+'px)'};
 g.onpointerup=g.onpointercancel=e=>{if(y0==null)return;y0=null;o.classList.remove('zug');void o.offsetWidth;o.style.transform='';
- if(dy>60){document.body.classList.remove('handel');$('trade').classList.remove('on');draw()}else if(Math.abs(dy)<8&&e.type=='pointerup')o.classList.toggle('mini')}}
+ if(dy>60){document.body.classList.remove('handel');$('trade').classList.remove('on');draw()}else if(dy<-20)o.classList.remove('mini');else if(Math.abs(dy)<8&&e.type=='pointerup')o.classList.toggle('mini')}}
 for(const[id,k]of[['tpv','tp'],['slv','sl']])$(id).onchange=()=>{if(!pos||!+$(id).value)return draw();place(k,(geo.hi-+$(id).value)/(geo.hi-geo.lo)*geo.B);$(id).blur();save();draw()};
 $('lp').onchange=()=>{if(pos&&pos.draft&&pos.pend&&+$('lp').value){place('entry',(geo.hi-+$('lp').value)/(geo.hi-geo.lo)*geo.B);$('lp').blur();save();draw()}};
 $('oq').oninput=()=>{if(pos&&pos.draft)pos.qty=Math.max(1,Math.floor(+$('oq').value)||1);draw()};
