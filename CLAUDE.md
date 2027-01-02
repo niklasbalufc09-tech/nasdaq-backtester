@@ -18,6 +18,7 @@ Antworte auf Deutsch (du-Form). Die App wird auf dem iPhone benutzt.
 - Finger im Chart werden an einer Stelle gezählt (`P`, Capture auf `#wrap` und `window`). Zwei Finger heißen immer Zoomen, auch über Zeichnungen und mitten im Zeichnen (`dgWeg` nimmt Angefangenes zurück). Zeichnungen erst antippen, dann ziehen; Wischen über eine nicht gewählte verschiebt den Chart.
 - Order und offener Trade zeigen Gewinn- und Verlustfläche wie die Long/Short-Zeichnung (`crv`, `crvT`), dafür bleibt rechts Platz (`platz`).
 - Teilausstiege (`teil`) stehen in `pos.teile`, `pos.qty` ist der Rest. Herausgenommenes Geld zählt sofort zum Kontostand (`real`), in der Statistik bleibt es ein Trade (Ø-Ausstieg, Summe).
+- iPad: Eigenes Layout über den ganzen Bildschirm, steht gesammelt am Ende des CSS und gilt nur ab 700 × 560 Pixel (`TAB`). Ein Handy trifft das nie, auch nicht quer. Änderungen fürs iPad nur dort, Änderungen fürs Handy auch auf dem iPad ansehen.
 - Nichts im Chart darf markierbar oder kopierbar sein.
 - Magnet (`fang`): Fadenkreuz und Zeichnungen springen sichtbar auf das nächste Hoch oder Tief in Fingernähe, ohne genaues Zielen. Der Pinsel bleibt frei, beim Verschieben behält eine Zeichnung ihre Form.
 - Equal Highs/Lows: bis einschließlich 1h nie direkt nebeneinander liegende Hochs/Tiefs verbinden, über 1h (4h, D, W) schon.

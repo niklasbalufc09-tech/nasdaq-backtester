@@ -542,6 +542,46 @@ body[data-v=chart] #info{animation:meldung .26s var(--weich);transition:opacity 
 @keyframes lkerze{from{transform:translateY(9px) scaleY(.42);opacity:.35}to{transform:none;opacity:1}}
 #lade b{font-size:19px;font-weight:700;letter-spacing:-.01em}#lade small{min-height:20px;font-size:14px;font-weight:500;color:var(--mu);font-variant-numeric:tabular-nums}#lade .lb{position:relative;width:min(220px,60vw);height:5px;margin-top:16px;border-radius:3px;background:var(--s2);overflow:hidden}#lade .lb u{position:absolute;inset:0;border-radius:3px;background:linear-gradient(90deg,#3d6bff,#7aa0ff);transform-origin:0 50%;transform:scaleX(var(--p,0));transition:transform .2s}#lade.ohne .lb u{width:42%;transform:none;animation:lbalken 1.15s ease-in-out infinite}@keyframes lbalken{from{transform:translateX(-110%)}to{transform:translateX(250%)}}
 @media (prefers-reduced-motion:reduce){#lade .lk i{animation:none}#lade.ohne .lb u{animation:none;width:100%;opacity:.5}}
+/* ===== iPad: ganzer Bildschirm. Gilt nur ab 700 × 560, also nie am Handy, auch nicht quer ===== */
+@media(min-width:700px) and (min-height:560px){
+body[data-v=home] #home{max-width:none}
+#nav{width:96px;padding:16px 9px;gap:6px}#home #nav button{min-width:78px;padding:12px 0;gap:6px;font-size:11.5px;border-radius:17px}#nav svg{width:26px;height:26px}
+#main{padding:26px 28px 44px}.navzu #main{padding-left:34px}#home h1{font-size:32px}
+#pg,#pg-bt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-content:start}
+#pg>*,#pg-bt>*{grid-column:1/-1;min-width:0}#main :is(#pg,#pg-bt)>*{margin-top:0;margin-bottom:0}#main #pg>h1+p.sub,#main #pg-bt>h1+p{margin-top:-10px;padding:0}#main :is(#pg,#pg-bt) .grid{gap:14px;margin-top:0}
+#main #pg>.box,#main .uhr,#main .box.held{padding:20px;border-radius:24px}#main .cell{padding:16px 18px;border-radius:18px}.cell small{font-size:12.5px}#main .cell b{font-size:21px}
+/* Übersicht */
+#main #pg .himmel{min-height:300px;margin:-26px -28px 0;padding:30px 28px 110px}.navzu #main #pg .himmel{margin-left:-34px;padding-left:34px}.himmel .greet span{font-size:30px}.himmel .greet.solo span{font-size:46px}.himmel .greet b{font-size:54px}
+#pg[data-s=start]>:is(.cont,.held,.uhr,.zwei,.prim,.st){grid-column:auto}#pg[data-s=start]>.uhr{grid-column:2;grid-row:3/span 2}#pg[data-s=start]>:is(.cont,.held){grid-column:1;grid-row:3}#pg[data-s=start]>:is(.zwei,.prim){grid-column:1;grid-row:4;align-self:stretch;min-height:54px;width:100%}#pg[data-s=start]{grid-template-rows:auto auto 1fr auto}
+#pg[data-s=start]:has(>.st)>.box:not(.uhr,.held,.rg){grid-column:auto}#pg[data-s=start]:has(>.st)>.rg{order:1}#home #nzl .nz{margin:0;padding:15px 20px}
+/* Statistik */
+#pg[data-s=stats]>.box:not(:only-of-type){grid-column:auto;display:flex;flex-direction:column}#pg[data-s=stats]>.grid{grid-column:auto;grid-auto-rows:1fr}#pg[data-s=stats]>.box:has(.qr){grid-row:span 2;justify-content:space-between}#skc{height:auto;flex:1 1 230px;min-height:230px}#pg[data-s=stats] .sb{flex:1}
+/* News: Kalender bleibt links stehen, Termine rechts */
+#pg[data-s=news]{display:block}#main #pg[data-s=news]>*+*{margin-top:16px}#main #pg[data-s=news]>h1+p.sub{margin-top:6px}#pg[data-s=news]>.kal{float:left;width:calc(50% - 8px);position:sticky;top:0}#pg[data-s=news]>.kal~*{margin-left:calc(50% + 8px)}#pg[data-s=news]::after{content:"";display:block;clear:both}
+/* Journal, Rechner, Playbook, Konto */
+#pg[data-s=journal]{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}#pg[data-s=journal]>.jr{grid-column:auto}
+#pg[data-s=calc]>:is(.form2,#kout){grid-column:auto;align-self:start}#kout>h3:first-child{margin-top:0}#main .form2 input{padding:13px}
+#pg[data-s=rules]>.add{display:flex;gap:12px}#pg[data-s=rules]>.add input{flex:1;min-width:0;height:50px}#pg[data-s=rules]>.add button{flex:none;width:200px;height:50px;margin:0}
+#pg[data-s=acc]>.box{grid-column:auto}#pg[data-s=acc]>.chip{justify-self:start}
+/* Backtesting */
+#pg-bt #btk .grid{grid-template-columns:repeat(4,minmax(0,1fr))}#pg-bt #btchip:empty{display:none}#home #sessions{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px;margin:0}#home #sessions .sc{min-height:200px}#home #pg-bt #new{margin:0;height:56px}
+/* Neue Session, Einstellungen, Indikatoren: zwei Spalten */
+#setup .sf{max-width:1040px;padding:0 28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr auto;gap:16px;align-items:start}.sf>:is(header,footer){grid-column:1/-1}.sf>section:nth-of-type(-n+2){align-self:stretch}.sf>footer{align-self:end}.sf>footer #range{display:block;width:100%;max-width:520px;margin-left:auto;margin-right:auto}
+#indw .set{max-width:660px}#indw .set:has(#il){max-width:1040px;padding-left:12px;padding-right:12px}#indw #il:has(>:nth-child(2)){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 16px;align-items:start}
+#cfg .set{max-width:1040px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start;padding-left:12px;padding-right:12px}#cfg .set>*{grid-column:2}#cfg .set>.vor{grid-column:1;grid-row:1/span 4}#cfg footer div{max-width:660px}
+#det .dw{max-width:none}#det{padding-left:28px;padding-right:28px}
+/* Chart */
+body[data-v=chart]>.top{padding-left:18px;padding-right:18px}.dock{padding-left:18px;padding-right:18px}
+}
+/* Order-Fenster hochkant: ganze Breite, zwei Spalten, dadurch flacher und mehr Chart */
+@media(min-width:700px) and (min-height:560px) and (orientation:portrait){
+body>#order{max-width:none;padding-left:28px;padding-right:28px}
+body>#order:not(.live){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:24px;align-items:start}body>#order:not(.live)>*{grid-column:1}body>#order:not(.live)>#grip{grid-column:1/-1}body>#order:not(.live)>.mid{grid-column:2;grid-row:2/span 4;align-self:stretch}body>#order:not(.live)>#conf{align-self:end}
+}
+/* Quer: Order-Fenster rechts über die ganze Charthöhe */
+@media(min-width:900px) and (min-height:560px) and (orientation:landscape){
+body>#order{top:var(--wt,120px);height:auto;max-height:none;border-radius:24px 0 0 0;overflow-y:auto}#order .mid{flex:none;overflow:visible}body>#order :is(#conf,#cx){margin-top:auto}body>#order.mini{top:auto}
+}
 </style>
 </head>
 <body data-v="home">
@@ -785,6 +825,8 @@ function balance(){const el=$('bal');if(!ses){el.innerHTML='';bal=null;return}co
   const f=()=>{if(bal!=b)return;const q=Math.min(1,(performance.now()-b.t)/550);b.now=q==1?to:b.from+(to-b.from)*(1-(1-q)**3);k.textContent=money(b.now);if(q<1)requestAnimationFrame(f)};f()}}
 for(const[id,k]of[['qm',-1],['qp',1]])$(id).onclick=()=>{$('oq').value=Math.max(1,(Math.floor(+$('oq').value)||1)+k);$('oq').oninput()};
 new ResizeObserver(()=>document.documentElement.style.setProperty('--sheet',$('order').offsetHeight+'px')).observe($('order'));
+// iPad quer: Oberkante des Charts für das Order-Fenster
+new ResizeObserver(()=>document.documentElement.style.setProperty('--wt',Math.round($('wrap').getBoundingClientRect().top)+'px')).observe($('wrap'));
 {let h;new MutationObserver(()=>{clearTimeout(h);$('info').classList.remove('weg');if($('info').textContent&&D&&document.body.dataset.v=='chart')h=setTimeout(()=>{$('info').classList.add('weg');h=setTimeout(()=>$('info').textContent='',200)},3800)}).observe($('info'),{childList:true})}
 document.fonts&&document.fonts.ready.then(()=>draw());
 document.body.append($('order'));{const g=$('grip'),o=$('order');let y0=null,dy=0;
@@ -1435,6 +1477,8 @@ function staerke(){const R=rows();if(R.length<10)return`<div class="box"><div cl
 // Beträge verkleinern, bis sie in ihre Kachel passen
 function fit(){for(const b of document.querySelectorAll('#main .cell b,#main .cont .cu b,#main .ls b,#main .skh .big,#det .gz,#det .gv b')){b.style.fontSize='';let s=parseFloat(getComputedStyle(b).fontSize);const zu=()=>b.scrollWidth>b.clientWidth+.5,klein=m=>{while(zu()&&s>m)b.style.fontSize=(s-=.5)+'px'};klein(13);if(zu()){b.textContent=b.textContent.replace(/,\d\d(?= \$|\s\$)/,'');klein(9)}}}
 document.fonts?.ready.then(fit);addEventListener('resize',fit);
+// iPad gedreht: Himmel neu zeichnen
+const TAB=matchMedia('(min-width:700px) and (min-height:560px)');addEventListener('resize',()=>{if(TAB.matches&&page=='start'&&document.body.dataset.v=='home')himmel()});
 const pick2=()=>`<div class="wsel"><select id="jsel" aria-label="Session wählen"><option value="">Alle Sessions</option>${S.map((s,i)=>`<option value="${esc(s.id)}"${jf==s.id?' selected':''}>${esc(title(s,i))}</option>`).join('')}</select></div>`;
 function calc(){const k=+$('kk').value,r=+$('kr').value,st=+$('ks').value,z=+$('kz').value,risk=k*r/100;if(!(risk>0&&st>0)){$('kout').innerHTML='';return}
  $('kout').innerHTML=[['MNQ',2,1],['NQ',20,4]].map(([n,pv,fee])=>{const q=Math.floor(risk/(st*pv+fee));return`<h3>${n} (${pv} $ je Punkt)</h3><div class="grid">${cell('Kontrakte',q)}${cell('Verlust am Stop',money(q*(st*pv+fee)),q?'neg':'')}${cell('Gewinn am Ziel',money(q*Math.max(0,z*pv-fee)),q?'pos':'')}${cell('Risiko/Gewinn',z>0?'1 : '+num(z/st):'–')}</div>`}).join('')+'<p class="sub">Mit geschätzter Gebühr (MNQ 1 $, NQ 4 $), ohne Slippage.</p>'}
@@ -1444,7 +1488,7 @@ function renderPage(){const M=$('main');if(!M)return;if(jf&&!S.some(s=>s.id==jf)
  $('pg-bt').hidden=page!='bt';M.querySelector('#pg').hidden=page=='bt';
  if(page=='bt'){$('btchip').innerHTML=chip();const F=figures(rows());$('btk').innerHTML=S.length?`<div class="grid">${cell('Ergebnis',sig(F.eq),tone(F.eq))}${cell('Trefferquote',F.rate==null?'–':Math.round(F.rate)+' %')}${cell('Sessions',S.length)}${cell('Trades',F.n)}</div>`:'';
   $('btt').innerHTML=S.length?`<h3>Letzte Trades</h3><div class="box">${rows().slice(-5).reverse().map(tradeLine).join('')||'<p>Noch keine Trades.</p>'}</div>`:'';fit();return}
- const y=M.scrollTop;$('pg').innerHTML=PAGES[page]();M.scrollTop=y;if(page=='calc')calc();if(page=='start')uhr();statStart();fit()}
+ const y=M.scrollTop;$('pg').dataset.s=page;$('pg').innerHTML=PAGES[page]();M.scrollTop=y;if(page=='calc')calc();if(page=='start')uhr();statStart();fit()}
 function vSave(){store2('vname',$('vni').value.replace(/\s+/g,' ').trim());$('vni').blur();openPage('start')}
 $('pg').addEventListener('keydown',e=>{if(e.target.id=='vni'&&e.key=='Enter'){e.preventDefault();vSave()}});
 function openPage(p){page=p;$('pg').style.minHeight='';renderPage();$('main').scrollTop=0;rein()}
