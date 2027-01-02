@@ -21,7 +21,8 @@ Antworte auf Deutsch (du-Form). Die App wird auf dem iPhone benutzt.
 - Funded Account: Regeln der Anbieter stehen in `FIRMS` (mit Stand im Kommentar), jede Session speichert eine Kopie in `s.acc.r`. Größen ohne bestätigte Zahlen weglassen, nicht raten.
 - News-Kalender: Termine stehen in `ND`, nur aus amtlichen Quellen, nie geschätzt. Angezeigt werden nur Termin und Name, nie das Ergebnis (wäre Zukunft).
 - Börsenfeiertage rechnet `jahr()` für jedes Jahr aus (Uhr, News, Statistik-Kalender). Staatstrauertage dort einzeln eintragen.
-- „CSV laden“ ist vorerst ausgeblendet, bis echte Daten vorliegen.
+- Echte Kurse: Der Nutzer wählt eine CSV-Datei (auch `.csv.gz`) unter „Konto“ oder „Neue Session“; `kLaden` legt sie monatsweise in IndexedDB ab, `kHole` lädt je Session nur die nötigen Monate. Sessions mit `s.csv` laufen auf echten Kursen, die anderen auf Demokursen. Zeiten ohne Zeitzone gelten als New Yorker Zeit, Kerzenbeginn.
+- Kursdateien nie ins Repository legen, es ist öffentlich.
 
 ## Vor dem Commit
 Script-Block herausziehen und mit `node --check` prüfen; wenn möglich mit Playwright in Handygröße testen.
