@@ -673,30 +673,32 @@ pick('move');
 const frac=e=>{const i=geo.first+e.offsetX/geo.w-.5;return{...pt(e.offsetX,e.offsetY),f:i-Math.round(i)}};
 const P=new Map();let drag=null,pinch=0;
 // Weiche Bewegung im Chart: Preisachse gleitet zur neuen Spanne, Ausschnitt rutscht nach
-const RM=matchMedia('(prefers-reduced-motion:reduce)');let ease=null,gl=null,nextf=0;
+const RM=matchMedia('(prefers-reduced-motion:reduce)');let ease=null,gl=null,nextf=0,weich=false; // weich: feste Höhe (view.r) rutscht einmal nach
 const again=()=>{if(!nextf)nextf=requestAnimationFrame(()=>{nextf=0;draw()})};
-function soft(lo,hi){const now=performance.now(),o=ease,ok=o&&!RM.matches&&!view.r&&!drag&&!P.size&&!cross&&o.s==ses&&o.tf==tf&&o.v==view&&o.n==view.n;let done=true;
+function soft(lo,hi){const now=performance.now(),o=ease,ok=o&&!RM.matches&&(!view.r||weich)&&!drag&&!P.size&&!cross&&o.s==ses&&o.tf==tf&&o.v==view&&o.n==view.n;let done=true;
  if(ok){const f=1-Math.exp(-Math.min(40,Math.max(2,now-o.t))/50),l=o.lo+(lo-o.lo)*f,h=o.hi+(hi-o.hi)*f,e=(hi-lo)*.002;if(Math.abs(l-lo)>e||Math.abs(h-hi)>e){lo=l;hi=h;done=false}}
- ease={lo,hi,t:now,s:ses,tf,v:view,n:view.n};if(!done)again();return[lo,hi]}
+ ease={lo,hi,t:now,s:ses,tf,v:view,n:view.n};if(!done)again();else weich=false;return[lo,hi]}
 function glide(to){if(RM.matches||Math.abs(to-view.end)>view.n*.6){gl=null;view.end=to;return}const g=gl={to,from:view.end,t:performance.now(),v:view};
  const f=()=>{if(gl!=g)return;if(view!=g.v){gl=null;return}const k=Math.min(1,(performance.now()-g.t)/200);view.end=g.from+(to-g.from)*(1-(1-k)**3);if(k==1)gl=null;else requestAnimationFrame(f);draw()};requestAnimationFrame(f)}
-$('wrap').addEventListener('pointerdown',()=>gl=null,true);cv.addEventListener('wheel',()=>gl=null,{capture:true,passive:true});
+$('wrap').addEventListener('pointerdown',()=>{gl=null;if(weich&&geo){view.r=[geo.lo,geo.hi];weich=false}},true);cv.addEventListener('wheel',()=>gl=null,{capture:true,passive:true});
 // Inhalt nur ersetzen, wenn er sich wirklich ändert (sonst starten Übergänge neu und Tipps gehen verloren)
 const put=(id,h)=>{const e=$(id);if(e._h!==h){e._h=h;e.innerHTML=h}};
 const pop=(e,from)=>{if(e&&!RM.matches)e.animate([from,{}],{duration:260,easing:'cubic-bezier(.3,1.5,.5,1)'})};
 const style=()=>({col:$('dc').value,w:+$('dw').value||1,f:(+$('df').value||0)/100});
 const area=e=>e.offsetX>cv.clientWidth-64?'y':e.offsetY>cv.clientHeight-30?'x':'',clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 cv.ondblclick=()=>{view.r=null;draw()};
+// Doppeltipp schaltet die automatische Höhe wieder an (Safari meldet dblclick nicht zuverlässig)
+{let a=null,l=null;cv.addEventListener('pointerdown',e=>{a=P.size>1?null:[e.offsetX,e.offsetY,performance.now()]});cv.addEventListener('pointerup',e=>{const n=performance.now(),q=a&&tool=='move'&&n-a[2]<300&&Math.hypot(e.offsetX-a[0],e.offsetY-a[1])<8?[e.offsetX,e.offsetY,n]:null;a=null;if(q&&l&&n-l[2]<350&&Math.hypot(q[0]-l[0],q[1]-l[1])<30){l=null;if(view.r){view.r=null;draw()}}else l=q})}
 cv.onpointerdown=e=>{if(!D||!ses)return;cv.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.offsetX,e.offsetY]);
  const ab=q=>Math.abs(q.y+q.h/2-e.offsetY),t=pos&&!ses.done&&hit.filter(q=>e.offsetX>=q.x&&e.offsetX<=q.x+q.w&&e.offsetY>=q.y&&e.offsetY<=q.y+q.h).sort((a,b)=>ab(a)-ab(b))[0];
  if(t){const k=t.k=='label'?'entry':t.k;if(k=='ok'){$('yes').click();return}if(k=='close'){exit(D.c[cur],D.t[cur]);act=null;sel=false;beOpen=false;save();stats()}else if(k=='be'){pos.sl=pos.e;beOpen=false;act=null;save()}else if(k=='xtp'||k=='xsl'){pos[k.slice(1)]=null;act='entry';beOpen=false;sel=true;save()}else if(act){drag={z:'ord',k,x:e.offsetX,y:e.offsetY,moved:false,was:act};act=k;beOpen=k=='sl'}else{act=k;beOpen=k=='sl';if(k=='entry')sel=true}draw();return}
  if(act){act=null;beOpen=false;draw()}
  clearTimeout(ht);if(!area(e)&&tool=='move'){const px=e.offsetX,py=e.offsetY;hp=[px,py];ht=setTimeout(()=>{cross=[px,py];drag=null;draw()},400)}
  if(area(e)){drag={z:area(e),x:e.offsetX,y:e.offsetY,n:view.n,s:view.ys||1};return}
- if(tool!='move'){const a=pt(e.offsetX,e.offsetY);temp={k:tool,a,b:a,pts:[],...style()}}else drag={x:e.offsetX,y:e.offsetY,end:view.end,r:view.r}};
+ if(tool!='move'){const a=pt(e.offsetX,e.offsetY);temp={k:tool,a,b:a,pts:[],...style()}}else drag={x:e.offsetX,y:e.offsetY,end:view.end,los:false}};
 cv.onpointermove=e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,[e.offsetX,e.offsetY]);if(P.size==2){clearTimeout(ht);cross=null}if(cross){cross=[e.offsetX,e.offsetY];draw();return}if(hp&&Math.hypot(e.offsetX-hp[0],e.offsetY-hp[1])>8)clearTimeout(ht);
  if(P.size==2){const[a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1])||1;if(pinch)zoom(pinch/d,'',(a[0]+b[0])/2);pinch=d;drag=temp=null;return}
- if(temp){temp.b=pt(e.offsetX,e.offsetY);if(temp.k=='brush')temp.pts.push(frac(e));draw()}else if(drag){const dx=e.offsetX-drag.x,dy=e.offsetY-drag.y;if(drag.z=='ord'){if(Math.abs(dy)>5)drag.moved=true;if(drag.moved&&pos&&(drag.k!='entry'||pos.pend)){place(drag.k,e.offsetY);beOpen=false;draw()}return}if(drag.z){zoom(Math.exp((drag.z=='y'?dy:dx)/150),drag.z);drag.x=e.offsetX;drag.y=e.offsetY;return}view.end=drag.end-dx/geo.w;if(drag.r){const m=dy/geo.B*(drag.r[1]-drag.r[0]);view.r=[drag.r[0]+m,drag.r[1]+m]}draw()}};
+ if(temp){temp.b=pt(e.offsetX,e.offsetY);if(temp.k=='brush')temp.pts.push(frac(e));draw()}else if(drag){const dx=e.offsetX-drag.x,dy=e.offsetY-drag.y;if(drag.z=='ord'){if(Math.abs(dy)>5)drag.moved=true;if(drag.moved&&pos&&(drag.k!='entry'||pos.pend)){place(drag.k,e.offsetY);beOpen=false;draw()}return}if(drag.z){zoom(Math.exp((drag.z=='y'?dy:dx)/150),drag.z);drag.x=e.offsetX;drag.y=e.offsetY;return}if(!drag.los){const w=Math.hypot(dx,dy);if(w<5)return;drag.x+=dx/w*5;drag.y+=dy/w*5;drag.end=view.end;drag.r=[geo.lo,geo.hi];drag.los=true}view.end=drag.end-(e.offsetX-drag.x)/geo.w;const m=(e.offsetY-drag.y)/geo.B*(drag.r[1]-drag.r[0]);view.r=[drag.r[0]+m,drag.r[1]+m];draw()}};
 cv.onpointerup=cv.onpointercancel=e=>{P.delete(e.pointerId);pinch=0;clearTimeout(ht);if(cross){cross=null;drag=null;draw();return}if(drag&&drag.z=='ord'){if(!drag.moved&&drag.was==drag.k){act=null;beOpen=false;if(drag.k=='entry')sel=false}drag=null;save();draw();return}if(temp){draws.push(temp);temp=drag=null;pick('move');save();draw()}drag=null};
 // Zwei Finger, Mausrad und Zeitachse ändern nur die Breite der Kerzen, die Höhe ändert allein die Preisachse
 function zoom(f,a,px){if(!geo)return;const{lo,hi}=geo;if(a!='y'){const n=clamp(view.n*f,20,1500),fx=clamp(a=='x'?(idx(D.t[cur])-view.end+view.n+.5)/view.n:px/(cv.clientWidth-64),0,1);view.end+=(1-fx)*(n-view.n);view.n=n}if(a!='y')view.r=view.r||[lo,hi];else{const p=(hi+lo)/2;view.r=[p-(p-lo)*f,p+(hi-p)*f]}draw()}
@@ -713,7 +715,7 @@ function step(to){if(pos&&pos.draft){stats('Bestätige oder verwirf zuerst die O
   if(lq!=null&&(sl==null||(d>0?lq>sl:lq<sl))&&(d>0?D.l[cur]<=lq:D.h[cur]>=lq)){exit(d>0?Math.min(o,lq):Math.max(o,lq),D.t[cur]);continue}
   if(sl!=null&&(d>0?D.l[cur]<=sl:D.h[cur]>=sl))exit(d>0?Math.min(o,sl):Math.max(o,sl),D.t[cur]);
   else if(tp!=null&&(d>0?D.h[cur]>=tp:D.l[cur]<=tp))exit(tp,D.t[cur],true);if(pos)accPeak()}
- const i=idx(D.t[cur]),ve=gl?gl.to:view.end;const m=platz(view.n);if(i>ve-(pos?m*.6:3)||i<ve-view.n)glide(i+m);if(view.r){const c=D.c[cur],[l,h]=view.r;if(c<l||c>h){const m=(h-l)/2;view.r=[c-m,c+m]}}save();draw();if(trades.length>n0){const r=trades[trades.length-1].usd;$('info').textContent='Trade geschlossen: '+(r>0?'+':'')+money(r)}if(cur>=lim)finish()}
+ const i=idx(D.t[cur]),ve=gl?gl.to:view.end;const m=platz(view.n);if(i>ve-(pos?m*.6:3)||i<ve-view.n)glide(i+m);if(view.r){const c=D.c[cur],[l,h]=view.r;if(c<l||c>h){const m=(h-l)/2;view.r=[c-m,c+m];weich=true}}save();draw();if(trades.length>n0){const r=trades[trades.length-1].usd;$('info').textContent='Trade geschlossen: '+(r>0?'+':'')+money(r)}if(cur>=lim)finish()}
 function stop(){clearInterval(timer);timer=null;$('play').classList.remove('an');put('play','<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M8 5l11 7-11 7z"/></svg>')}
 function open(d){if(!D||!ses||ses.done||pos)return;const tick=v=>Math.round(v*4)/4,e=tick(D.c[cur])+d*.25,s=tick(+$('sl').value),t=tick(+$('tp').value);pos={d,e,t:D.t[cur],sl:s>0?e-d*s:null,tp:t>0?e+d*t:null,pv:+$('inst').value,qty:Math.max(1,Math.floor(+$('qty').value)||1),fee:Math.max(0,+$('fee').value||0)};save();draw()}
 function stats(msg=''){const n=trades.length,win=trades.filter(t=>t.pl>0),sum=a=>a.reduce((s,t)=>s+t.usd,0),loss=-sum(trades.filter(t=>t.pl<0));let eq=0,peak=0,dd=0;for(const t of trades){eq+=t.usd;peak=Math.max(peak,eq);dd=Math.max(dd,peak-eq)}
@@ -803,6 +805,7 @@ function type(v){limit=v;$('lm').classList.toggle('sel',v);$('mk').classList.tog
 function order(d){side=d;if(!D||!ses||ses.done){stats('Keine laufende Session. ');return}if(pos&&!pos.draft){stats('Schließe oder storniere zuerst die offene Order. ');return}
  const c=Math.round(D.c[cur]*4)/4,lp=Math.round(+$('lp').value*4)/4;if(limit&&!(lp>0)){stats('Gib einen Limitpreis ein. ');return}
  const pend=limit,at0=limit?((d>0?lp<c:lp>c)?lp:c-d*10):c+d*.25;pos={d,e:at0,t:D.t[cur],sl:useSl?at0-d*20:null,tp:useTp?at0+d*40:null,pv:2,qty:Math.max(1,Math.floor(+$('oq').value)||1),fee:1,pend,draft:true};{const i=idx(D.t[cur]),m=platz(view.n);if((gl?gl.to:view.end)-i<m)glide(i+m)}
+ if(view.r){const v=[pos.e,pos.tp,pos.sl].filter(q=>q!=null),[l,h]=view.r,a=Math.min(...v),b=Math.max(...v),s=(Math.max(h,b)-Math.min(l,a))*.08;if(a<l||b>h){view.r=[a<l?a-s:l,b>h?b+s:h];weich=true}}
  sel=true;beOpen=false;act='entry';save();stats('Stelle die Order im Chart ein und bestätige sie. ');draw()}
 $('buy').onclick=()=>order(1);$('sell').onclick=()=>order(-1);$('mk').onclick=()=>{type(false);if(pos&&pos.draft)order(pos.d);else draw()};$('lm').onclick=()=>{type(true);if(pos&&pos.draft)order(pos.d);else draw()};
 $('cx').onclick=()=>{if(!pos||!D)return;const pend=pos.pend;exit(D.c[cur],D.t[cur]);act=null;sel=false;beOpen=false;save();document.body.classList.remove('handel');$('trade').classList.remove('on');const r=trades[trades.length-1];stats(pend?'Limit-Order storniert. ':'Trade geschlossen: '+(r.usd>0?'+':'')+money(r.usd));draw()};

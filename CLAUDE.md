@@ -14,6 +14,7 @@ Antworte auf Deutsch (du-Form). Die App wird auf dem iPhone benutzt.
 - MNQ: 2 $ pro Punkt, Tick 0,25; 1 Tick Slippage bei Market, Stop und manuellem Schließen, nicht beim Take-Profit.
 - Zeitrahmen von 15 s bis Weekly.
 - Chart weiß mit hohlen/schwarzen Kerzen, ohne Gitterlinien; Zeitachse nach links wischen macht die Kerzen dicker. Zoomen mit zwei Fingern ändert nur die Breite, nie die Höhe; die Höhe ändert nur die Preisachse.
+- Wischen verschiebt den Chart vom ersten Mal an frei in alle Richtungen, die Höhe bleibt dabei stehen (`view.r`). Automatische Höhe gilt nur, bis gewischt oder gezoomt wird; Doppeltipp schaltet sie wieder an.
 - Order und offener Trade zeigen Gewinn- und Verlustfläche wie die Long/Short-Zeichnung (`crv`, `crvT`), dafür bleibt rechts Platz (`platz`).
 - Teilausstiege (`teil`) stehen in `pos.teile`, `pos.qty` ist der Rest. Herausgenommenes Geld zählt sofort zum Kontostand (`real`), in der Statistik bleibt es ein Trade (Ø-Ausstieg, Summe).
 - Nichts im Chart darf markierbar oder kopierbar sein.
