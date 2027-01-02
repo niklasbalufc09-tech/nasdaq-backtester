@@ -21,6 +21,8 @@ Antworte auf Deutsch (du-Form). Die App wird auf dem iPhone benutzt.
 - Nichts im Chart darf markierbar oder kopierbar sein.
 - Magnet (`fang`): Fadenkreuz und Zeichnungen springen sichtbar auf das nächste Hoch oder Tief in Fingernähe, ohne genaues Zielen. Der Pinsel bleibt frei, beim Verschieben behält eine Zeichnung ihre Form.
 - Equal Highs/Lows: bis einschließlich 1h nie direkt nebeneinander liegende Hochs/Tiefs verbinden, über 1h (4h, D, W) schon.
+- All Time High: höchster Kurs bis zur aktuellen Kerze, auch aus Monaten vor der Session (`kurs.mh` je Monat, `D.vor`). Reichen die Kurse nicht bis Januar 2018 zurück, heißt es „Hoch seit …“ statt ATH.
+- Neue Sessions und „Springen zu“ halten auf der letzten Kerze vor Beginn (09:29 statt 09:30), damit die erste Minute noch nicht zu sehen ist. `s.von` bleibt 09:30.
 - Funded Account: Regeln der Anbieter stehen in `FIRMS` (mit Stand im Kommentar), jede Session speichert eine Kopie in `s.acc.r`. Größen ohne bestätigte Zahlen weglassen, nicht raten.
 - News-Kalender: Termine stehen in `ND`, nur aus amtlichen Quellen, nie geschätzt. Angezeigt werden nur Termin und Name, nie das Ergebnis (wäre Zukunft).
 - Börsenfeiertage rechnet `jahr()` für jedes Jahr aus (Uhr, News, Statistik-Kalender). Staatstrauertage dort einzeln eintragen.
